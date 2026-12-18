@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thống kê & Doanh thu - Hệ thống Quản lý Bãi đỗ xe UTT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .page-top-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+        .page-top-bar h1{font-size:22px;font-weight:700;color:var(--text-primary)}
+        .page-top-bar p{font-size:13.5px;color:var(--text-secondary);margin-top:2px}
+        .btn-back-home{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;background:var(--bg-card);color:var(--utt-navy);border:1px solid var(--border-color);text-decoration:none;font-size:13.5px;font-weight:600}
+        [data-theme="dark"] .btn-back-home{color:var(--utt-orange)}
+        .panel{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow-sm);margin-bottom:18px}
+        .panel h3{font-size:15.5px;font-weight:700;color:var(--text-primary);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+        .panel h3 i{color:var(--utt-orange)}
+        .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+        .fg-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+        .ctrl{height:38px;padding:0 11px;border:1px solid var(--border-color);border-radius:9px;background:var(--bg-card);color:var(--text-primary);font-family:inherit;font-size:13px}
+        .btn-ui{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:9px;border:1px solid var(--border-color);background:var(--bg-card);color:var(--text-primary);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+        .btn-ui.navy{background:var(--utt-navy);border-color:var(--utt-navy);color:#fff}
+        .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px;margin-bottom:18px}
+        .kpi{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-sm)}
+        .kpi span{font-size:12.5px;color:var(--text-secondary)}
+        .kpi b{display:block;font-size:24px;margin-top:4px;color:var(--text-primary)}
+        .charts{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:18px}
+        .charts canvas{width:100%;height:260px;display:block}
+        .tbl-wrap{overflow-x:auto;border:1px solid var(--border-color);border-radius:12px}
+        table{width:100%;min-width:720px;border-collapse:collapse;font-size:13.5px;text-align:left;color:var(--text-primary)}
+        th,td{padding:11px 12px;border-bottom:1px solid var(--border-color)}
+        th{background:rgba(148,163,184,.12);font-size:12.5px;color:var(--text-secondary)}
+        tbody tr:last-child td{border-bottom:0}
+        @media(max-width:960px){.charts{grid-template-columns:1fr}}
+        @media print{.sidebar,.top-header,.page-footer,.no-print{display:none!important}.main-wrapper{margin:0!important}}
+    </style>
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <img src="https://utt.edu.vn/uploads/file-manager/images/Logo%20UTT_logo-40x60-xanh.png" alt="Logo UTT" class="brand-logo" onerror="this.style.display='none'">
+            <div class="brand-text">
+                <span class="brand-title">UTT PARKING</span>
+                <span class="brand-subtitle">Công nghệ GTVT</span>
+            </div>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="menu-label">Menu chính</div>
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Trang chủ</span></a>
+            <a href="checkin-checkout.html" class="nav-item"><i class="fa-solid fa-car-side"></i><span>Quản lý xe vào / ra</span></a>
+            <a href="map.html" class="nav-item"><i class="fa-solid fa-map-location-dot"></i><span>Sơ đồ bãi đỗ</span></a>
+            <a href="tickets.html" class="nav-item"><i class="fa-solid fa-ticket"></i><span>Đăng ký vé tháng</span></a>
+            <a href="vehicles.html" class="nav-item"><i class="fa-solid fa-motorcycle"></i><span>Phương tiện sinh viên</span></a>
+            <a href="reports.html" class="nav-item active"><i class="fa-solid fa-chart-line"></i><span>Thống kê & Doanh thu</span></a>
+            <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i><span>Cài đặt</span></a>
+            <div class="menu-label" style="margin-top:14px">Người dùng & Hỗ trợ</div>
+            <a href="nguoidung.html" class="nav-item"><i class="fa-solid fa-circle-question"></i><span>Hướng dẫn & Đánh giá</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-avatar-sm">ĐT</div>
+            <div class="user-info">
+                <div class="name">Khương Đức Thắng</div>
+                <div class="role">Lớp 76DCHT22 · UTT</div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="btn-menu-mobile" id="menuToggle" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Tìm kiếm báo cáo...">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" id="themeToggle" title="Chuyển đổi giao diện Sáng / Tối"><i class="fa-regular fa-moon"></i></button>
+                <div class="profile-chip">
+                    <div class="profile-avatar">ĐT</div>
+                    <span class="profile-name">Khương Đức Thắng</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-area">
+            <div class="page-top-bar">
+                <div>
+                    <h1>Thống kê & Doanh thu</h1>
+                    <p>Tổng hợp giao dịch lượt gửi và vé tháng trực tiếp từ nhật ký hệ thống.</p>
+                </div>
+                <a href="index.html" class="btn-back-home no-print"><i class="fa-solid fa-arrow-left"></i>Quay lại Trang chủ</a>
+            </div>
+
+            <section class="panel no-print">
+                <div class="filters">
+                    <div class="fg-row">
+                        <select id="rangeFilter" class="ctrl">
+                            <option value="all">Tất cả thời gian</option>
+                            <option value="today">Hôm nay</option>
+                            <option value="7">7 ngày gần nhất</option>
+                            <option value="30">30 ngày gần nhất</option>
+                            <option value="custom">Tùy chọn ngày</option>
+                        </select>
+                        <input id="fromDate" type="date" class="ctrl" style="display:none">
+                        <input id="toDate" type="date" class="ctrl" style="display:none">
+                        <select id="typeFilter" class="ctrl">
+                            <option value="ALL">Tất cả loại xe</option>
+                            <option value="Xe máy">Xe máy</option>
+                            <option value="Ô tô">Ô tô</option>
+                            <option value="Xe đạp điện">Xe đạp điện</option>
+                        </select>
+                    </div>
+                    <div class="fg-row">
+                        <button class="btn-ui" type="button" onclick="window.print()"><i class="fa-solid fa-print"></i>In báo cáo</button>
+                        <button class="btn-ui navy" type="button" id="btnExportRp"><i class="fa-solid fa-file-csv"></i>Xuất CSV</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="kpi-grid" id="rpKpis"></section>
+
+            <section class="charts">
+                <div class="panel" style="margin:0">
+                    <h3><i class="fa-solid fa-chart-column"></i>Doanh thu theo ngày</h3>
+                    <canvas id="chartDaily"></canvas>
+                </div>
+                <div class="panel" style="margin:0">
+                    <h3><i class="fa-solid fa-chart-pie"></i>Tỷ trọng doanh thu theo loại xe</h3>
+                    <canvas id="chartBreakdown"></canvas>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h3><i class="fa-solid fa-table"></i>Chi tiết giao dịch & doanh thu</h3>
+                <div class="tbl-wrap">
+                    <table>
+                        <thead><tr>
+                            <th>Thời gian</th><th>Sự kiện</th><th>Biển số / UID</th><th>Loại xe</th><th>Chi tiết</th><th>Số tiền</th>
+                        </tr></thead>
+                        <tbody id="rpBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer class="page-footer">
+            © 2026 Trường Đại học Công nghệ Giao thông Vận tải (UTT) — Hệ thống Quản lý Bãi đỗ xe Thông minh.
+        </footer>
+    </div>
+
+    <script>
+        const dayAgo = n => new Date(Date.now() - n * 86400000).toISOString();
+        const SEED_LOGS = [
+            { t: dayAgo(0), uid: '04:A3:7F:2B:91', plate: '29A-123.45', type: 'Xe máy', ev: 'Ra', fee: 3000, detail: 'Mẫu · Khu A' },
+            { t: dayAgo(0), uid: '04:5C:19:E0:77', plate: '30K-412.88', type: 'Ô tô', ev: 'Ra', fee: 20000, detail: 'Mẫu · Khu B' },
+            { t: dayAgo(1), uid: '04:11:C8:5D:02', plate: '30F-567.89', type: 'Xe máy', ev: 'Gia hạn vé tháng', fee: 210000, detail: 'Mẫu · 3 tháng' },
+            { t: dayAgo(2), uid: '04:7E:30:AA:15', plate: '88B-246.80', type: 'Xe đạp điện', ev: 'Ra', fee: 2000, detail: 'Mẫu · Khu A' },
+            { t: dayAgo(3), uid: '04:9F:22:10:AB', plate: '29H-888.12', type: 'Ô tô', ev: 'Ra', fee: 30000, detail: 'Mẫu · Có phụ thu qua đêm' },
+            { t: dayAgo(4), uid: '04:77:AA:01:22', plate: '30A-901.11', type: 'Xe máy', ev: 'Đăng ký vé tháng', fee: 70000, detail: 'Mẫu · 1 tháng' }
+        ];
+        const load = (k, fb) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } };
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        const money = n => Number(n || 0).toLocaleString('vi-VN') + 'đ';
+
+        function getLogs() {
+            const raw = load('utt_logs_v1', []);
+            return raw.length ? raw : SEED_LOGS;
+        }
+        function getFiltered() {
+            const logs = getLogs();
+            const r = document.getElementById('rangeFilter').value;
+            const tf = document.getElementById('typeFilter').value;
+            const now = new Date();
+            let from = null, to = null;
+            if (r === 'today') { from = new Date(now.getFullYear(), now.getMonth(), now.getDate()); }
+            else if (r === '7' || r === '30') { from = new Date(Date.now() - Number(r) * 86400000); }
+            else if (r === 'custom') {
+                if (document.getElementById('fromDate').value) from = new Date(document.getElementById('fromDate').value + 'T00:00:00');
+                if (document.getElementById('toDate').value) to = new Date(document.getElementById('toDate').value + 'T23:59:59');
+            }
+            return logs.filter(l => {
+                const dt = new Date(l.t);
+                if (from && dt < from) return false;
+                if (to && dt > to) return false;
+                if (tf !== 'ALL' && (l.type || 'Xe máy') !== tf) return false;
+                return true;
+            });
+        }
+        function prepCanvas(cv) {
+            const dpr = window.devicePixelRatio || 1;
+            const rect = cv.getBoundingClientRect();
+            cv.width = rect.width * dpr; cv.height = rect.height * dpr;
+            const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+            return { ctx, w: rect.width, h: rect.height };
+        }
+        function drawDaily(rows) {
+            const { ctx, w, h } = prepCanvas(document.getElementById('chartDaily'));
+            const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const fg = dark ? '#e2e8f0' : '#1e293b', muted = dark ? '#94a3b8' : '#64748b';
+            const byDay = {};
+            rows.forEach(l => { const k = new Date(l.t).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' }); byDay[k] = (byDay[k] || 0) + Number(l.fee || 0); });
+            const entries = Object.entries(byDay).slice(-7);
+            if (!entries.length) { ctx.fillStyle = muted; ctx.font = '14px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Chưa có dữ liệu', w / 2, h / 2); return; }
+            const max = Math.max(...entries.map(e => e[1]), 1);
+            const pad = { l: 62, r: 16, t: 24, b: 36 };
+            const cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
+            const bw = Math.min(48, cw / entries.length * 0.6);
+            ctx.strokeStyle = dark ? '#334155' : '#e2e8f0';
+            for (let i = 0; i <= 4; i++) {
+                const y = pad.t + ch - ch * (i / 4);
+                ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+                ctx.fillStyle = muted; ctx.font = '11px sans-serif'; ctx.textAlign = 'right';
+                ctx.fillText(Math.round(max * i / 4 / 1000) + 'k', pad.l - 6, y + 4);
+            }
+            entries.forEach(([k, val], i) => {
+                const x = pad.l + (cw / entries.length) * (i + 0.5) - bw / 2;
+                const bh = (val / max) * ch;
+                const y = pad.t + ch - bh;
+                ctx.fillStyle = dark ? '#f39c12' : '#1c3563';
+                ctx.fillRect(x, y, bw, bh);
+                ctx.fillStyle = fg; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText(k, x + bw / 2, h - 14);
+                if (val > 0) ctx.fillText(Math.round(val / 1000) + 'k', x + bw / 2, y - 5);
+            });
+        }
+        function drawBreakdown(rows) {
+            const { ctx, w, h } = prepCanvas(document.getElementById('chartBreakdown'));
+            const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const fg = dark ? '#e2e8f0' : '#1e293b', muted = dark ? '#94a3b8' : '#64748b';
+            const byType = { 'Xe máy': 0, 'Ô tô': 0, 'Xe đạp điện': 0 };
+            rows.forEach(l => { const k = l.type || 'Xe máy'; byType[k] = (byType[k] || 0) + Number(l.fee || 0); });
+            const palette = { 'Xe máy': '#1c3563', 'Ô tô': '#f39c12', 'Xe đạp điện': '#16a34a' };
+            if (dark) palette['Xe máy'] = '#60a5fa';
+            const total = Object.values(byType).reduce((a, b) => a + b, 0);
+            if (!total) { ctx.fillStyle = muted; ctx.font = '14px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Chưa có doanh thu', w / 2, h / 2); return; }
+            const cx = Math.min(w * 0.34, 120), cy = h / 2, rad = Math.min(cx - 18, h / 2 - 22);
+            let start = -Math.PI / 2;
+            Object.entries(byType).forEach(([k, val]) => {
+                if (!val) return;
+                const ang = (val / total) * Math.PI * 2;
+                ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, rad, start, start + ang); ctx.closePath();
+                ctx.fillStyle = palette[k] || '#94a3b8'; ctx.fill(); start += ang;
+            });
+            ctx.beginPath(); ctx.arc(cx, cy, rad * 0.52, 0, Math.PI * 2);
+            ctx.fillStyle = dark ? '#1e293b' : '#ffffff'; ctx.fill();
+            ctx.fillStyle = fg; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(Math.round(total / 1000) + 'kđ', cx, cy + 5);
+
+            let ly = cy - 30;
+            Object.entries(byType).forEach(([k, val]) => {
+                const pct = Math.round(val / total * 100);
+                ctx.fillStyle = palette[k]; ctx.fillRect(cx + rad + 22, ly - 10, 12, 12);
+                ctx.fillStyle = fg; ctx.font = '12.5px sans-serif'; ctx.textAlign = 'left';
+                ctx.fillText(`${k}: ${money(val)} (${pct}%)`, cx + rad + 40, ly);
+                ly += 28;
+            });
+        }
+        function render() {
+            const rows = getFiltered();
+            const totalRev = rows.reduce((s, l) => s + Number(l.fee || 0), 0);
+            const monthlyRev = rows.filter(l => /vé tháng/i.test(l.ev)).reduce((s, l) => s + Number(l.fee || 0), 0);
+            const turnRev = totalRev - monthlyRev;
+            const settings = load('utt_settings_v1', { zones: { A: { cap: 120, baseUsed: 87 }, B: { cap: 60, baseUsed: 41 } } });
+            const sessions = load('utt_sessions_v1', []);
+            const cap = settings.zones.A.cap + settings.zones.B.cap;
+            const used = Math.min(cap, settings.zones.A.baseUsed + settings.zones.B.baseUsed + sessions.filter(s => !s.out).length);
+            const pct = cap ? Math.round(used / cap * 100) : 0;
+
+            document.getElementById('rpKpis').innerHTML = `
+                <div class="kpi"><span>Tổng doanh thu</span><b>${money(totalRev)}</b></div>
+                <div class="kpi"><span>Doanh thu vé lượt / vé tháng</span><b>${money(turnRev)} / ${money(monthlyRev)}</b></div>
+                <div class="kpi"><span>Số bản ghi giao dịch</span><b>${rows.length}</b></div>
+                <div class="kpi"><span>Tỷ lệ lấp đầy hiện tại</span><b>${pct}% (${used}/${cap})</b></div>`;
+
+            drawDaily(rows); drawBreakdown(rows);
+            document.getElementById('rpBody').innerHTML = rows.length ? rows.map(l => `
+                <tr><td>${new Date(l.t).toLocaleString('vi-VN')}</td><td>${esc(l.ev)}</td>
+                <td><b>${esc(l.plate)}</b><br><small style="color:var(--text-secondary)">${esc(l.uid)}</small></td>
+                <td>${esc(l.type || 'Xe máy')}</td><td>${esc(l.detail)}</td><td><b>${l.fee ? money(l.fee) : '—'}</b></td></tr>`).join('')
+                : '<tr><td colspan="6" style="text-align:center;color:var(--text-secondary);padding:20px">Không có giao dịch khớp bộ lọc.</td></tr>';
+        }
+        document.getElementById('rangeFilter').addEventListener('change', e => {
+            const custom = e.target.value === 'custom';
+            document.getElementById('fromDate').style.display = custom ? '' : 'none';
+            document.getElementById('toDate').style.display = custom ? '' : 'none';
+            render();
+        });
+        ['typeFilter', 'fromDate', 'toDate'].forEach(id => document.getElementById(id).addEventListener('change', render));
+        document.getElementById('btnExportRp').addEventListener('click', () => {
+            const rows = getFiltered(); if (!rows.length) return;
+            const cell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+            const lines = [['Thời gian', 'Sự kiện', 'UID', 'Biển số', 'Loại xe', 'Chi tiết', 'Số tiền'].map(cell).join(',')];
+            rows.forEach(l => lines.push([new Date(l.t).toLocaleString('vi-VN'), l.ev, l.uid, l.plate, l.type || '', l.detail, l.fee || 0].map(cell).join(',')));
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' }));
+            a.download = `bao-cao-doanh-thu-utt-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(a.href);
+        });
+        window.addEventListener('resize', render);
+
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+        themeToggle.addEventListener('click', () => {
+            const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            htmlEl.setAttribute('data-theme', next); localStorage.setItem('utt-theme', next);
+            themeToggle.innerHTML = next === 'dark' ? '<i class="fa-regular fa-sun"></i>' : '<i class="fa-regular fa-moon"></i>';
+            render();
+        });
+        render();
+    </script>
+    <script src="search.js"></script>
+</body>
+</html>

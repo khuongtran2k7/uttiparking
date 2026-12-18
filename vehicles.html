@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phương tiện sinh viên - Hệ thống Quản lý Bãi đỗ xe UTT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .page-top-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+        .page-top-bar h1{font-size:22px;font-weight:700;color:var(--text-primary)}
+        .page-top-bar p{font-size:13.5px;color:var(--text-secondary);margin-top:2px}
+        .btn-back-home{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;background:var(--bg-card);color:var(--utt-navy);border:1px solid var(--border-color);text-decoration:none;font-size:13.5px;font-weight:600}
+        [data-theme="dark"] .btn-back-home{color:var(--utt-orange)}
+        .panel{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:20px;box-shadow:var(--shadow-sm);margin-bottom:18px}
+        .tbl-wrap{overflow-x:auto;border:1px solid var(--border-color);border-radius:12px;margin-top:12px}
+        table{width:100%;min-width:760px;border-collapse:collapse;font-size:13.5px;text-align:left;color:var(--text-primary)}
+        th,td{padding:11px 12px;border-bottom:1px solid var(--border-color)}
+        th{background:rgba(148,163,184,.12);font-size:12.5px;color:var(--text-secondary)}
+        tbody tr:last-child td{border-bottom:0}
+        .ctrl{height:38px;padding:0 11px;border:1px solid var(--border-color);border-radius:9px;background:var(--bg-card);color:var(--text-primary);font-family:inherit;font-size:13px}
+    </style>
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <img src="https://utt.edu.vn/uploads/file-manager/images/Logo%20UTT_logo-40x60-xanh.png" alt="Logo UTT" class="brand-logo" onerror="this.style.display='none'">
+            <div class="brand-text">
+                <span class="brand-title">UTT PARKING</span>
+                <span class="brand-subtitle">Công nghệ GTVT</span>
+            </div>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="menu-label">Menu chính</div>
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Trang chủ</span></a>
+            <a href="checkin-checkout.html" class="nav-item"><i class="fa-solid fa-car-side"></i><span>Quản lý xe vào / ra</span></a>
+            <a href="map.html" class="nav-item"><i class="fa-solid fa-map-location-dot"></i><span>Sơ đồ bãi đỗ</span></a>
+            <a href="tickets.html" class="nav-item"><i class="fa-solid fa-ticket"></i><span>Đăng ký vé tháng</span></a>
+            <a href="vehicles.html" class="nav-item active"><i class="fa-solid fa-motorcycle"></i><span>Phương tiện sinh viên</span></a>
+            <a href="reports.html" class="nav-item"><i class="fa-solid fa-chart-line"></i><span>Thống kê & Doanh thu</span></a>
+            <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i><span>Cài đặt</span></a>
+            <div class="menu-label" style="margin-top:14px">Người dùng & Hỗ trợ</div>
+            <a href="nguoidung.html" class="nav-item"><i class="fa-solid fa-circle-question"></i><span>Hướng dẫn & Đánh giá</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-avatar-sm">ĐT</div>
+            <div class="user-info">
+                <div class="name">Khương Đức Thắng</div>
+                <div class="role">Lớp 76DCHT22 · UTT</div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="btn-menu-mobile" id="menuToggle" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Tìm kiếm phương tiện...">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" id="themeToggle" title="Chuyển đổi giao diện Sáng / Tối"><i class="fa-regular fa-moon"></i></button>
+                <div class="profile-chip">
+                    <div class="profile-avatar">ĐT</div>
+                    <span class="profile-name">Khương Đức Thắng</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-area">
+            <div class="page-top-bar">
+                <div>
+                    <h1>Phương tiện sinh viên</h1>
+                    <p>Tra cứu hồ sơ phương tiện, biển số, mã thẻ RFID và trạng thái vé tháng.</p>
+                </div>
+                <a href="index.html" class="btn-back-home"><i class="fa-solid fa-arrow-left"></i>Quay lại Trang chủ</a>
+            </div>
+
+            <section class="panel">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+                    <input id="vehSearch" class="ctrl" style="min-width:260px" placeholder="Tìm theo chủ xe, biển số, UID...">
+                    <a href="tickets.html" class="btn-back-home"><i class="fa-solid fa-ticket"></i>Đăng ký vé tháng mới</a>
+                </div>
+                <div class="tbl-wrap">
+                    <table>
+                        <thead><tr>
+                            <th>UID RFID</th><th>Chủ phương tiện</th><th>Biển số</th><th>Loại thẻ</th><th>Hạn dùng</th><th>Trạng thái</th>
+                        </tr></thead>
+                        <tbody id="vehBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer class="page-footer">
+            © 2026 Trường Đại học Công nghệ Giao thông Vận tải (UTT) — Hệ thống Quản lý Bãi đỗ xe Thông minh.
+        </footer>
+    </div>
+
+    <script>
+        const load = (k, fb) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } };
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        const cards = load('utt_cards_v1', [
+            { uid: '04:A3:7F:2B:91', owner: 'Nguyễn Văn A', plate: '29A-123.45', type: 'Thẻ tháng', exp: '31/12/2026', locked: false },
+            { uid: '04:11:C8:5D:02', owner: 'Trần Thị B', plate: '30F-567.89', type: 'Thẻ sinh viên', exp: '30/06/2027', locked: false },
+            { uid: '04:7E:30:AA:15', owner: 'Lê Văn C', plate: '88B-246.80', type: 'Thẻ tháng', exp: '30/11/2026', locked: false }
+        ]);
+        function renderVeh() {
+            const q = document.getElementById('vehSearch').value.trim().toLowerCase();
+            const rows = cards.filter(c => !q || `${c.uid} ${c.owner} ${c.plate} ${c.type}`.toLowerCase().includes(q));
+            document.getElementById('vehBody').innerHTML = rows.length ? rows.map(c => `
+                <tr><td><b>${esc(c.uid)}</b></td><td>${esc(c.owner)}</td><td><b>${esc(c.plate)}</b></td>
+                <td>${esc(c.type)}</td><td>${esc(c.exp)}</td><td>${c.locked ? 'Đã khóa' : 'Hoạt động'}</td></tr>`).join('')
+                : '<tr><td colspan="6" style="text-align:center;color:var(--text-secondary);padding:18px">Không có phương tiện phù hợp.</td></tr>';
+        }
+        document.getElementById('vehSearch').addEventListener('input', renderVeh);
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+        themeToggle.addEventListener('click', () => {
+            const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            htmlEl.setAttribute('data-theme', next); localStorage.setItem('utt-theme', next);
+            themeToggle.innerHTML = next === 'dark' ? '<i class="fa-regular fa-sun"></i>' : '<i class="fa-regular fa-moon"></i>';
+        });
+        renderVeh();
+    </script>
+    <script src="search.js"></script>
+</body>
+</html>

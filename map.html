@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sơ đồ bãi đỗ - Hệ thống Quản lý Bãi đỗ xe UTT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .page-top-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+        .page-top-bar h1{font-size:22px;font-weight:700;color:var(--text-primary)}
+        .page-top-bar p{font-size:13.5px;color:var(--text-secondary);margin-top:2px}
+        .btn-back-home{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;background:var(--bg-card);color:var(--utt-navy);border:1px solid var(--border-color);text-decoration:none;font-size:13.5px;font-weight:600}
+        [data-theme="dark"] .btn-back-home{color:var(--utt-orange)}
+        .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+        .stat-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-sm)}
+        .stat-card span{font-size:12.5px;color:var(--text-secondary)}
+        .stat-card b{display:block;font-size:26px;margin-top:4px;color:var(--text-primary)}
+        .stat-card .bar{height:6px;background:var(--border-color);border-radius:99px;overflow:hidden;margin-top:8px}
+        .stat-card .bar i{display:block;height:100%;background:#16a34a}
+        .stat-card .bar i.warn{background:#d97706}
+        .stat-card .bar i.full{background:#dc2626}
+        .panel{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow-sm);margin-bottom:18px}
+        .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+        .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+        .ctrl{height:40px;padding:0 12px;border:1px solid var(--border-color);border-radius:9px;background:var(--bg-card);color:var(--text-primary);font-family:inherit;font-size:13.5px}
+        .btn-ui{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:9px;border:1px solid var(--border-color);background:var(--bg-card);color:var(--text-primary);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}
+        .btn-ui.main{background:var(--utt-orange);border-color:var(--utt-orange);color:#1b2430}
+        .btn-ui.navy{background:var(--utt-navy);border-color:var(--utt-navy);color:#fff}
+        .btn-ui.danger{color:#b91c1c;border-color:#fca5a5}
+        [data-theme="dark"] .btn-ui.danger{color:#f87171;border-color:#7f1d1d}
+        .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--text-secondary)}
+        .legend span{display:inline-flex;align-items:center;gap:6px}
+        .dot{width:14px;height:14px;border-radius:4px;display:inline-block}
+        .dot.free{background:#dcfce7;border:1px solid #16a34a}
+        .dot.busy{background:#fee2e2;border:1px solid #dc2626}
+        .dot.res{background:#dbeafe;border:1px solid #2563eb}
+        .dot.mnt{background:#fef3c7;border:1px solid #d97706}
+        .suggest{padding:10px 14px;border-radius:10px;background:rgba(243,156,18,.12);border:1px dashed var(--utt-orange);font-size:13.5px;color:var(--text-primary);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+        .zone-title{font-size:15px;font-weight:700;margin:14px 0 10px;color:var(--text-primary);display:flex;justify-content:space-between;align-items:center}
+        .zone-title small{font-size:12.5px;font-weight:500;color:var(--text-secondary)}
+        .slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+        .slot{padding:10px 6px;border-radius:10px;border:1px solid;font-family:inherit;cursor:pointer;text-align:center;transition:transform .15s;color:var(--text-primary);background:var(--bg-card)}
+        .slot:hover{transform:translateY(-2px)}
+        .slot b{display:block;font-size:12.5px}
+        .slot small{display:block;font-size:10.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .slot.free{background:#dcfce7;border-color:#86efac;color:#14532d}
+        .slot.busy{background:#fee2e2;border-color:#fca5a5;color:#7f1d1d}
+        .slot.res{background:#dbeafe;border-color:#93c5fd;color:#1e3a8a}
+        .slot.mnt{background:#fef3c7;border-color:#fcd34d;color:#78350f}
+        [data-theme="dark"] .slot.free{background:rgba(22,163,74,.2);border-color:#16a34a;color:#86efac}
+        [data-theme="dark"] .slot.busy{background:rgba(220,38,38,.2);border-color:#dc2626;color:#fca5a5}
+        [data-theme="dark"] .slot.res{background:rgba(37,99,235,.22);border-color:#3b82f6;color:#93c5fd}
+        [data-theme="dark"] .slot.mnt{background:rgba(217,119,6,.22);border-color:#d97706;color:#fcd34d}
+        .slot.pick{outline:3px solid var(--utt-orange);outline-offset:1px}
+        .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:1300}
+        .modal-bg.show{display:flex}
+        .modal{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;width:100%;max-width:440px;padding:20px;box-shadow:var(--shadow-md);color:var(--text-primary)}
+        .modal h3{font-size:17px;margin-bottom:12px}
+        .kv{display:grid;grid-template-columns:120px 1fr;gap:8px;font-size:13.5px;margin-bottom:14px}
+        .kv span{color:var(--text-secondary)}
+        .modal-act{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+    </style>
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <img src="https://utt.edu.vn/uploads/file-manager/images/Logo%20UTT_logo-40x60-xanh.png" alt="Logo UTT" class="brand-logo" onerror="this.style.display='none'">
+            <div class="brand-text">
+                <span class="brand-title">UTT PARKING</span>
+                <span class="brand-subtitle">Công nghệ GTVT</span>
+            </div>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="menu-label">Menu chính</div>
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Trang chủ</span></a>
+            <a href="checkin-checkout.html" class="nav-item"><i class="fa-solid fa-car-side"></i><span>Quản lý xe vào / ra</span></a>
+            <a href="map.html" class="nav-item active"><i class="fa-solid fa-map-location-dot"></i><span>Sơ đồ bãi đỗ</span></a>
+            <a href="tickets.html" class="nav-item"><i class="fa-solid fa-ticket"></i><span>Đăng ký vé tháng</span></a>
+            <a href="vehicles.html" class="nav-item"><i class="fa-solid fa-motorcycle"></i><span>Phương tiện sinh viên</span></a>
+            <a href="reports.html" class="nav-item"><i class="fa-solid fa-chart-line"></i><span>Thống kê & Doanh thu</span></a>
+            <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i><span>Cài đặt</span></a>
+            <div class="menu-label" style="margin-top:14px">Người dùng & Hỗ trợ</div>
+            <a href="nguoidung.html" class="nav-item"><i class="fa-solid fa-circle-question"></i><span>Hướng dẫn & Đánh giá</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-avatar-sm">ĐT</div>
+            <div class="user-info">
+                <div class="name">Khương Đức Thắng</div>
+                <div class="role">Lớp 76DCHT22 · UTT</div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="btn-menu-mobile" id="menuToggle" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Tìm kiếm khu vực...">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" id="themeToggle" title="Chuyển đổi giao diện Sáng / Tối"><i class="fa-regular fa-moon"></i></button>
+                <div class="profile-chip">
+                    <div class="profile-avatar">ĐT</div>
+                    <span class="profile-name">Khương Đức Thắng</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-area">
+            <div class="page-top-bar">
+                <div>
+                    <h1>Sơ đồ bãi đỗ</h1>
+                    <p>Theo dõi từng ô đỗ Khu A / Khu B theo thời gian thực, gợi ý ô gần cổng và khóa ô bảo trì.</p>
+                </div>
+                <a href="index.html" class="btn-back-home"><i class="fa-solid fa-arrow-left"></i>Quay lại Trang chủ</a>
+            </div>
+
+            <section class="stat-grid" id="mapStats"></section>
+
+            <section class="panel">
+                <div class="toolbar">
+                    <div class="filters">
+                        <select id="zoneFilter" class="ctrl">
+                            <option value="ALL">Tất cả khu vực</option>
+                            <option value="A">Khu A (Xe máy / Đạp điện)</option>
+                            <option value="B">Khu B (Ô tô)</option>
+                        </select>
+                        <select id="statusFilter" class="ctrl">
+                            <option value="ALL">Tất cả trạng thái</option>
+                            <option value="free">Còn trống</option>
+                            <option value="busy">Đang có xe</option>
+                            <option value="res">Đặt trước</option>
+                            <option value="mnt">Bảo trì</option>
+                        </select>
+                        <input id="slotSearch" type="text" class="ctrl" placeholder="Tìm mã ô (A-012) hoặc biển số...">
+                        <button class="btn-ui main" id="btnSuggest" type="button"><i class="fa-solid fa-location-crosshairs"></i>Gợi ý ô gần cổng</button>
+                    </div>
+                    <div class="legend">
+                        <span><i class="dot free"></i>Trống</span>
+                        <span><i class="dot busy"></i>Có xe</span>
+                        <span><i class="dot res"></i>Đặt trước</span>
+                        <span><i class="dot mnt"></i>Bảo trì</span>
+                    </div>
+                </div>
+                <div id="suggestBox" class="suggest" style="display:none"></div>
+                <div id="mapGrid"></div>
+            </section>
+        </main>
+
+        <footer class="page-footer">
+            © 2026 Trường Đại học Công nghệ Giao thông Vận tải (UTT) — Hệ thống Quản lý Bãi đỗ xe Thông minh.
+        </footer>
+    </div>
+
+    <div class="modal-bg" id="slotModal" role="dialog" aria-modal="true">
+        <div class="modal">
+            <h3 id="modalTitle"></h3>
+            <div class="kv" id="modalBody"></div>
+            <div class="modal-act" id="modalActions"></div>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_SETTINGS = {
+            fees: { 'Xe máy': 3000, 'Ô tô': 20000, 'Xe đạp điện': 2000 },
+            monthlyFees: { 'Xe máy': 70000, 'Ô tô': 800000, 'Xe đạp điện': 50000 },
+            zones: {
+                A: { name: 'Khu A', cap: 120, baseUsed: 87, desc: 'Xe máy / Xe đạp điện' },
+                B: { name: 'Khu B', cap: 60, baseUsed: 41, desc: 'Ô tô' }
+            },
+            openTime: '06:00', closeTime: '22:30', overnightFee: 10000, maxGraceMinutes: 15, autoAlertPct: 85, adminPin: '1234'
+        };
+        const load = (k, fb) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } };
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+        const settings = { ...DEFAULT_SETTINGS, ...load('utt_settings_v1', {}) };
+        const sessions = load('utt_sessions_v1', []);
+        let slotOverrides = load('utt_slots_v1', { 'A-004': 'mnt', 'B-002': 'res' });
+        let pickedCode = '';
+
+        const pad3 = n => String(n).padStart(3, '0');
+        const saveOverrides = () => localStorage.setItem('utt_slots_v1', JSON.stringify(slotOverrides));
+
+        function buildZoneSlots(zKey) {
+            const z = settings.zones[zKey];
+            const active = sessions.filter(s => !s.out && s.zone === zKey);
+            const liveMap = Object.fromEntries(active.map(s => [s.slot, s]));
+            let sampleLeft = Math.min(z.baseUsed, z.cap);
+            const arr = [];
+            for (let i = 1; i <= z.cap; i++) {
+                const code = `${zKey}-${pad3(i)}`;
+                const live = liveMap[code];
+                const ov = slotOverrides[code];
+                let status = 'free', info = null, label = 'Trống';
+                if (live) { status = 'busy'; info = live; label = live.plate; }
+                else if (ov === 'mnt') { status = 'mnt'; label = 'Bảo trì'; }
+                else if (ov === 'res') { status = 'res'; label = 'Đặt trước'; }
+                else if (sampleLeft > 0) { status = 'busy'; label = 'Đang gửi'; sampleLeft--; }
+                arr.push({ code, zone: zKey, no: i, status, info, label });
+            }
+            return arr;
+        }
+
+        function renderAll() {
+            const all = { A: buildZoneSlots('A'), B: buildZoneSlots('B') };
+            const totalCap = all.A.length + all.B.length;
+            const totalFree = [...all.A, ...all.B].filter(x => x.status === 'free').length;
+            const totalMnt = [...all.A, ...all.B].filter(x => x.status === 'mnt').length;
+
+            document.getElementById('mapStats').innerHTML = ['A', 'B'].map(k => {
+                const z = settings.zones[k];
+                const free = all[k].filter(x => x.status === 'free').length;
+                const used = z.cap - free;
+                const pct = z.cap ? Math.round(used / z.cap * 100) : 0;
+                return `<div class="stat-card"><span>${esc(z.name)} · ${esc(z.desc)}</span>
+                    <b>${free} / ${z.cap} trống</b>
+                    <div class="bar"><i class="${pct >= 100 ? 'full' : pct >= settings.autoAlertPct ? 'warn' : ''}" style="width:${pct}%"></i></div>
+                    <span>Đã sử dụng ${pct}%</span></div>`;
+            }).join('') + `
+                <div class="stat-card"><span>Tổng chỗ trống toàn bãi</span><b>${totalFree} / ${totalCap}</b><span>Cảnh báo khi ≥ ${settings.autoAlertPct}%</span></div>
+                <div class="stat-card"><span>Ô đang bảo trì</span><b>${totalMnt}</b><span>Nhấp vào ô để thay đổi trạng thái</span></div>`;
+
+            const zf = document.getElementById('zoneFilter').value;
+            const sf = document.getElementById('statusFilter').value;
+            const q = document.getElementById('slotSearch').value.trim().toLowerCase();
+
+            document.getElementById('mapGrid').innerHTML = ['A', 'B'].filter(k => zf === 'ALL' || zf === k).map(k => {
+                const list = all[k].filter(x => (sf === 'ALL' || x.status === sf) &&
+                    (!q || x.code.toLowerCase().includes(q) || (x.info && x.info.plate.toLowerCase().includes(q))));
+                return `<div class="zone-title"><span>${esc(settings.zones[k].name)} — ${esc(settings.zones[k].desc)}</span>
+                    <small>Hiển thị ${list.length} / ${settings.zones[k].cap} ô</small></div>
+                    <div class="slot-grid">${list.length ? list.map(x => `
+                        <button type="button" class="slot ${x.status} ${pickedCode === x.code ? 'pick' : ''}" data-code="${x.code}" data-zone="${k}">
+                            <b>${x.code}</b><small>${esc(x.label)}</small>
+                        </button>`).join('') : '<span style="color:var(--text-secondary);font-size:13px">Không có ô khớp bộ lọc.</span>'}</div>`;
+            }).join('');
+            window.__allSlots = [...all.A, ...all.B];
+        }
+
+        function openSlot(code) {
+            const s = (window.__allSlots || []).find(x => x.code === code);
+            if (!s) return;
+            pickedCode = code;
+            const stMap = { free: 'Còn trống', busy: 'Đang có xe', res: 'Đặt trước', mnt: 'Bảo trì' };
+            document.getElementById('modalTitle').textContent = `Chi tiết ô đỗ ${s.code}`;
+            let rows = `<span>Khu vực</span><b>${esc(settings.zones[s.zone].name)}</b><span>Trạng thái</span><b>${stMap[s.status]}</b>`;
+            if (s.info) {
+                const mins = Math.max(0, Math.round((Date.now() - new Date(s.info.inTime).getTime()) / 60000));
+                rows += `<span>Biển số</span><b>${esc(s.info.plate)}</b><span>Thẻ RFID</span><b>${esc(s.info.uid)}</b>
+                    <span>Loại xe</span><b>${esc(s.info.type)}</b><span>Giờ vào</span><b>${new Date(s.info.inTime).toLocaleString('vi-VN')} (${mins} phút)</b>`;
+            } else if (s.status === 'busy') {
+                rows += `<span>Ghi chú</span><b>Đang có xe (dữ liệu nền mô phỏng)</b>`;
+            }
+            document.getElementById('modalBody').innerHTML = rows;
+
+            let acts = '';
+            if (s.info) {
+                acts += `<a class="btn-ui main" href="checkin-checkout.html?uid=${encodeURIComponent(s.info.uid)}&lane=out"><i class="fa-solid fa-right-from-bracket"></i>Mở Làn ra</a>`;
+            } else if (s.status !== 'busy') {
+                if (s.status !== 'free') acts += `<button class="btn-ui navy" onclick="setSlotState('${s.code}','')">Trả về Trống</button>`;
+                if (s.status !== 'res') acts += `<button class="btn-ui" onclick="setSlotState('${s.code}','res')">Đặt trước</button>`;
+                if (s.status !== 'mnt') acts += `<button class="btn-ui danger" onclick="setSlotState('${s.code}','mnt')">Bảo trì</button>`;
+            }
+            acts += `<button class="btn-ui" onclick="closeModal()">Đóng</button>`;
+            document.getElementById('modalActions').innerHTML = acts;
+            document.getElementById('slotModal').classList.add('show');
+            renderAll();
+        }
+        function setSlotState(code, state) {
+            if (!state) delete slotOverrides[code];
+            else slotOverrides[code] = state;
+            saveOverrides(); closeModal(); renderAll();
+        }
+        function closeModal() { document.getElementById('slotModal').classList.remove('show'); }
+
+        document.getElementById('mapGrid').addEventListener('click', e => {
+            const btn = e.target.closest('.slot');
+            if (btn) openSlot(btn.dataset.code);
+        });
+        document.getElementById('slotModal').addEventListener('click', e => { if (e.target.id === 'slotModal') closeModal(); });
+        ['zoneFilter', 'statusFilter'].forEach(id => document.getElementById(id).addEventListener('change', renderAll));
+        document.getElementById('slotSearch').addEventListener('input', renderAll);
+
+        document.getElementById('btnSuggest').addEventListener('click', () => {
+            const zf = document.getElementById('zoneFilter').value;
+            const list = (window.__allSlots || []).filter(x => x.status === 'free' && (zf === 'ALL' || x.zone === zf));
+            const box = document.getElementById('suggestBox');
+            if (!list.length) {
+                box.style.display = 'flex';
+                box.innerHTML = '<span>Hiện không còn ô trống trong khu vực đã chọn.</span>';
+                return;
+            }
+            pickedCode = list[0].code;
+            box.style.display = 'flex';
+            box.innerHTML = `<span><i class="fa-solid fa-star" style="color:var(--utt-orange)"></i> Ô trống gần cổng nhất: <b>${pickedCode}</b> (${esc(settings.zones[list[0].zone].name)})</span>
+                <button class="btn-ui navy" type="button" onclick="openSlot('${pickedCode}')">Xem ô này</button>`;
+            renderAll();
+            const target = document.querySelector(`.slot[data-code="${pickedCode}"]`);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+        themeToggle.addEventListener('click', () => {
+            const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            htmlEl.setAttribute('data-theme', next);
+            localStorage.setItem('utt-theme', next);
+            themeToggle.innerHTML = next === 'dark' ? '<i class="fa-regular fa-sun"></i>' : '<i class="fa-regular fa-moon"></i>';
+        });
+
+        renderAll();
+    </script>
+    <script src="search.js"></script>
+</body>
+</html>

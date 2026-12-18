@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cấu hình hệ thống - Hệ thống Quản lý Bãi đỗ xe UTT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .page-top-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+        .page-top-bar h1{font-size:22px;font-weight:700;color:var(--text-primary)}
+        .page-top-bar p{font-size:13.5px;color:var(--text-secondary);margin-top:2px}
+        .btn-back-home{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;background:var(--bg-card);color:var(--utt-navy);border:1px solid var(--border-color);text-decoration:none;font-size:13.5px;font-weight:600}
+        [data-theme="dark"] .btn-back-home{color:var(--utt-orange)}
+        .panel{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:20px;box-shadow:var(--shadow-sm);margin-bottom:18px}
+        .panel h3{font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+        .panel h3 i{color:var(--utt-orange)}
+        .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+        .fg{display:flex;flex-direction:column;gap:5px}
+        .fg label{font-size:12.5px;font-weight:600;color:var(--text-secondary)}
+        .ctrl{height:40px;padding:0 11px;border:1px solid var(--border-color);border-radius:9px;background:var(--bg-card);color:var(--text-primary);font-family:inherit;font-size:13.5px}
+        .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+        .btn-ui{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 15px;border-radius:9px;border:1px solid var(--border-color);background:var(--bg-card);color:var(--text-primary);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+        .btn-ui.main{background:var(--utt-orange);border-color:var(--utt-orange);color:#1b2430}
+        .btn-ui.navy{background:var(--utt-navy);border-color:var(--utt-navy);color:#fff}
+        .btn-ui.danger{color:#b91c1c;border-color:#fca5a5}
+        [data-theme="dark"] .btn-ui.danger{color:#f87171;border-color:#7f1d1d}
+        .msg{display:none;padding:10px 14px;border-radius:9px;font-size:13.5px;font-weight:600;margin-top:12px}
+        .msg.ok{display:block;background:#dcfce7;color:#166534}
+        .msg.err{display:block;background:#fee2e2;color:#991b1b}
+        [data-theme="dark"] .msg.ok{background:rgba(34,197,94,.16);color:#4ade80}
+        [data-theme="dark"] .msg.err{background:rgba(239,68,68,.16);color:#f87171}
+        .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+        .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:rgba(220,38,38,.12);color:#b91c1c;font-size:13px;font-weight:600}
+        [data-theme="dark"] .chip{color:#f87171}
+        .chip button{border:0;background:none;color:inherit;cursor:pointer;font-size:14px}
+    </style>
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <img src="https://utt.edu.vn/uploads/file-manager/images/Logo%20UTT_logo-40x60-xanh.png" alt="Logo UTT" class="brand-logo" onerror="this.style.display='none'">
+            <div class="brand-text">
+                <span class="brand-title">UTT PARKING</span>
+                <span class="brand-subtitle">Công nghệ GTVT</span>
+            </div>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="menu-label">Menu chính</div>
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Trang chủ</span></a>
+            <a href="checkin-checkout.html" class="nav-item"><i class="fa-solid fa-car-side"></i><span>Quản lý xe vào / ra</span></a>
+            <a href="map.html" class="nav-item"><i class="fa-solid fa-map-location-dot"></i><span>Sơ đồ bãi đỗ</span></a>
+            <a href="tickets.html" class="nav-item"><i class="fa-solid fa-ticket"></i><span>Đăng ký vé tháng</span></a>
+            <a href="vehicles.html" class="nav-item"><i class="fa-solid fa-motorcycle"></i><span>Phương tiện sinh viên</span></a>
+            <a href="reports.html" class="nav-item"><i class="fa-solid fa-chart-line"></i><span>Thống kê & Doanh thu</span></a>
+            <a href="settings.html" class="nav-item active"><i class="fa-solid fa-gear"></i><span>Cài đặt</span></a>
+            <div class="menu-label" style="margin-top:14px">Người dùng & Hỗ trợ</div>
+            <a href="nguoidung.html" class="nav-item"><i class="fa-solid fa-circle-question"></i><span>Hướng dẫn & Đánh giá</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-avatar-sm">ĐT</div>
+            <div class="user-info">
+                <div class="name">Khương Đức Thắng</div>
+                <div class="role">Lớp 76DCHT22 · UTT</div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="btn-menu-mobile" id="menuToggle" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Tìm kiếm cấu hình...">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" id="themeToggle" title="Chuyển đổi giao diện Sáng / Tối"><i class="fa-regular fa-moon"></i></button>
+                <div class="profile-chip">
+                    <div class="profile-avatar">ĐT</div>
+                    <span class="profile-name">Khương Đức Thắng</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-area">
+            <div class="page-top-bar">
+                <div>
+                    <h1>Cài đặt</h1>
+                    <p>Thay đổi áp dụng ngay cho Làn vào/ra, Sơ đồ bãi đỗ, Vé tháng, Thống kê và quyền Admin.</p>
+                </div>
+                <a href="index.html" class="btn-back-home"><i class="fa-solid fa-arrow-left"></i>Quay lại Trang chủ</a>
+            </div>
+
+            <form id="cfgForm">
+                <section class="panel">
+                    <h3><i class="fa-solid fa-money-bill-wave"></i>Biểu phí gửi lượt & vé tháng (VNĐ)</h3>
+                    <div class="fgrid">
+                        <div class="fg"><label>Lượt — Xe máy</label><input id="fMoto" type="number" min="0" step="1000" class="ctrl"></div>
+                        <div class="fg"><label>Lượt — Ô tô</label><input id="fCar" type="number" min="0" step="1000" class="ctrl"></div>
+                        <div class="fg"><label>Lượt — Xe đạp điện</label><input id="fBike" type="number" min="0" step="500" class="ctrl"></div>
+                        <div class="fg"><label>Vé tháng — Xe máy</label><input id="mMoto" type="number" min="0" step="5000" class="ctrl"></div>
+                        <div class="fg"><label>Vé tháng — Ô tô</label><input id="mCar" type="number" min="0" step="10000" class="ctrl"></div>
+                        <div class="fg"><label>Vé tháng — Xe đạp điện</label><input id="mBike" type="number" min="0" step="5000" class="ctrl"></div>
+                        <div class="fg"><label>Phụ thu qua đêm / ngày</label><input id="overnightFee" type="number" min="0" step="1000" class="ctrl"></div>
+                        <div class="fg"><label>Miễn phí đầu giờ (phút)</label><input id="maxGraceMinutes" type="number" min="0" max="120" class="ctrl"></div>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <h3><i class="fa-solid fa-sliders"></i>Sức chứa bãi, giờ hoạt động & PIN Admin</h3>
+                    <div class="fgrid">
+                        <div class="fg"><label>Sức chứa Khu A</label><input id="capA" type="number" min="1" max="500" class="ctrl"></div>
+                        <div class="fg"><label>Xe nền đang gửi Khu A</label><input id="baseA" type="number" min="0" class="ctrl"></div>
+                        <div class="fg"><label>Sức chứa Khu B</label><input id="capB" type="number" min="1" max="500" class="ctrl"></div>
+                        <div class="fg"><label>Xe nền đang gửi Khu B</label><input id="baseB" type="number" min="0" class="ctrl"></div>
+                        <div class="fg"><label>Ngưỡng cảnh báo đầy (%)</label><input id="autoAlertPct" type="number" min="50" max="100" class="ctrl"></div>
+                        <div class="fg"><label>Giờ mở cửa</label><input id="openTime" type="time" class="ctrl"></div>
+                        <div class="fg"><label>Giờ đóng cửa</label><input id="closeTime" type="time" class="ctrl"></div>
+                        <div class="fg"><label>Mã PIN Admin (tối thiểu 4 ký tự)</label><input id="adminPin" type="text" minlength="4" class="ctrl"></div>
+                    </div>
+                    <div class="acts">
+                        <button type="submit" class="btn-ui main"><i class="fa-solid fa-floppy-disk"></i>Lưu cấu hình</button>
+                    </div>
+                    <div class="msg" id="cfgMsg"></div>
+                </section>
+            </form>
+
+            <section class="panel">
+                <h3><i class="fa-solid fa-ban"></i>Quản lý Danh sách đen (Blacklist)</h3>
+                <div class="fgrid" style="align-items:end">
+                    <div class="fg"><label>Loại chặn</label><select id="blKind" class="ctrl"><option value="uids">UID thẻ RFID</option><option value="plates">Biển số xe</option></select></div>
+                    <div class="fg"><label>Giá trị cần chặn</label><input id="blVal" class="ctrl" placeholder="VD: 04:BB:00:00:01 hoặc 51G-999.99"></div>
+                    <div><button type="button" class="btn-ui danger" id="btnAddBl"><i class="fa-solid fa-plus"></i>Thêm vào danh sách đen</button></div>
+                </div>
+                <div style="margin-top:14px"><small style="color:var(--text-secondary)">Thẻ RFID bị chặn:</small><div class="chips" id="blUids"></div></div>
+                <div style="margin-top:12px"><small style="color:var(--text-secondary)">Biển số bị chặn:</small><div class="chips" id="blPlates"></div></div>
+            </section>
+
+            <section class="panel">
+                <h3><i class="fa-solid fa-database"></i>Sao lưu & khôi phục dữ liệu (JSON)</h3>
+                <div class="acts" style="margin-top:0">
+                    <button type="button" class="btn-ui navy" id="btnBackup"><i class="fa-solid fa-download"></i>Tải file sao lưu (.json)</button>
+                    <label class="btn-ui" style="cursor:pointer"><i class="fa-solid fa-upload"></i>Khôi phục từ file JSON<input type="file" id="fileRestore" accept="application/json" hidden></label>
+                    <button type="button" class="btn-ui danger" id="btnResetAll"><i class="fa-solid fa-rotate-left"></i>Khôi phục mặc định</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="page-footer">
+            © 2026 Trường Đại học Công nghệ Giao thông Vận tải (UTT) — Hệ thống Quản lý Bãi đỗ xe Thông minh.
+        </footer>
+    </div>
+
+    <script>
+        const DEFAULT_SETTINGS = {
+            fees: { 'Xe máy': 3000, 'Ô tô': 20000, 'Xe đạp điện': 2000 },
+            monthlyFees: { 'Xe máy': 70000, 'Ô tô': 800000, 'Xe đạp điện': 50000 },
+            zones: {
+                A: { name: 'Khu A', cap: 120, baseUsed: 87, desc: 'Xe máy / Xe đạp điện' },
+                B: { name: 'Khu B', cap: 60, baseUsed: 41, desc: 'Ô tô' }
+            },
+            openTime: '06:00', closeTime: '22:30', overnightFee: 10000, maxGraceMinutes: 15, autoAlertPct: 85, adminPin: '1234'
+        };
+        const BACKUP_KEYS = ['utt_settings_v1', 'utt_cards_v1', 'utt_sessions_v1', 'utt_logs_v1', 'utt_slots_v1', 'utt_tickets_v1', 'utt_blacklist_v1', 'utt_parking_feedback_v1'];
+        const load = (k, fb) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } };
+        const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+        let settings = { ...DEFAULT_SETTINGS, ...load('utt_settings_v1', {}) };
+        let black = load('utt_blacklist_v1', { uids: ['04:BB:00:00:01'], plates: ['51G-999.99'] });
+
+        const showMsg = (ok, text) => { const el = document.getElementById('cfgMsg'); el.className = 'msg ' + (ok ? 'ok' : 'err'); el.textContent = text; };
+        const fill = () => {
+            document.getElementById('fMoto').value = settings.fees['Xe máy'];
+            document.getElementById('fCar').value = settings.fees['Ô tô'];
+            document.getElementById('fBike').value = settings.fees['Xe đạp điện'];
+            document.getElementById('mMoto').value = settings.monthlyFees['Xe máy'];
+            document.getElementById('mCar').value = settings.monthlyFees['Ô tô'];
+            document.getElementById('mBike').value = settings.monthlyFees['Xe đạp điện'];
+            document.getElementById('overnightFee').value = settings.overnightFee;
+            document.getElementById('maxGraceMinutes').value = settings.maxGraceMinutes;
+            document.getElementById('capA').value = settings.zones.A.cap;
+            document.getElementById('baseA').value = settings.zones.A.baseUsed;
+            document.getElementById('capB').value = settings.zones.B.cap;
+            document.getElementById('baseB').value = settings.zones.B.baseUsed;
+            document.getElementById('autoAlertPct').value = settings.autoAlertPct;
+            document.getElementById('openTime').value = settings.openTime;
+            document.getElementById('closeTime').value = settings.closeTime;
+            document.getElementById('adminPin').value = settings.adminPin;
+        };
+        const renderBlack = () => {
+            document.getElementById('blUids').innerHTML = black.uids.length ? black.uids.map((v, i) => `<span class="chip">${esc(v)} <button type="button" onclick="rmBl('uids',${i})">&times;</button></span>`).join('') : '<small style="color:var(--text-secondary)">Trống</small>';
+            document.getElementById('blPlates').innerHTML = black.plates.length ? black.plates.map((v, i) => `<span class="chip">${esc(v)} <button type="button" onclick="rmBl('plates',${i})">&times;</button></span>`).join('') : '<small style="color:var(--text-secondary)">Trống</small>';
+        };
+        function rmBl(kind, idx) { black[kind].splice(idx, 1); save('utt_blacklist_v1', black); renderBlack(); }
+
+        document.getElementById('btnAddBl').addEventListener('click', () => {
+            const k = document.getElementById('blKind').value;
+            const v = document.getElementById('blVal').value.trim().toUpperCase();
+            if (!v) return;
+            if (!black[k].includes(v)) { black[k].push(v); save('utt_blacklist_v1', black); renderBlack(); }
+            document.getElementById('blVal').value = '';
+        });
+
+        document.getElementById('cfgForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const pin = document.getElementById('adminPin').value.trim();
+            if (pin.length < 4) return showMsg(false, 'Mã PIN Admin phải từ 4 ký tự trở lên.');
+            const capA = Number(document.getElementById('capA').value), baseA = Number(document.getElementById('baseA').value);
+            const capB = Number(document.getElementById('capB').value), baseB = Number(document.getElementById('baseB').value);
+            if (baseA > capA || baseB > capB) return showMsg(false, 'Số xe nền không được lớn hơn sức chứa.');
+            settings = {
+                fees: { 'Xe máy': +document.getElementById('fMoto').value, 'Ô tô': +document.getElementById('fCar').value, 'Xe đạp điện': +document.getElementById('fBike').value },
+                monthlyFees: { 'Xe máy': +document.getElementById('mMoto').value, 'Ô tô': +document.getElementById('mCar').value, 'Xe đạp điện': +document.getElementById('mBike').value },
+                zones: {
+                    A: { name: 'Khu A', cap: capA, baseUsed: baseA, desc: 'Xe máy / Xe đạp điện' },
+                    B: { name: 'Khu B', cap: capB, baseUsed: baseB, desc: 'Ô tô' }
+                },
+                overnightFee: +document.getElementById('overnightFee').value,
+                maxGraceMinutes: +document.getElementById('maxGraceMinutes').value,
+                autoAlertPct: +document.getElementById('autoAlertPct').value,
+                openTime: document.getElementById('openTime').value,
+                closeTime: document.getElementById('closeTime').value,
+                adminPin: pin
+            };
+            save('utt_settings_v1', settings);
+            showMsg(true, 'Đã lưu cấu hình! Các trang khác sẽ tự cập nhật khi mở.');
+        });
+
+        document.getElementById('btnBackup').addEventListener('click', () => {
+            const payload = {}; BACKUP_KEYS.forEach(k => { const v = localStorage.getItem(k); if (v) payload[k] = JSON.parse(v); });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+            a.download = `utt-parking-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(a.href);
+        });
+        document.getElementById('fileRestore').addEventListener('change', e => {
+            const f = e.target.files[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = () => {
+                try {
+                    const data = JSON.parse(r.result);
+                    BACKUP_KEYS.forEach(k => { if (data[k] !== undefined) save(k, data[k]); });
+                    location.reload();
+                } catch { showMsg(false, 'File JSON không hợp lệ.'); }
+            };
+            r.readAsText(f); e.target.value = '';
+        });
+        document.getElementById('btnResetAll').addEventListener('click', () => {
+            if (!confirm('Xóa toàn bộ dữ liệu demo đã lưu và khôi phục mặc định?')) return;
+            BACKUP_KEYS.forEach(k => localStorage.removeItem(k)); location.reload();
+        });
+
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+        themeToggle.addEventListener('click', () => {
+            const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            htmlEl.setAttribute('data-theme', next); localStorage.setItem('utt-theme', next);
+            themeToggle.innerHTML = next === 'dark' ? '<i class="fa-regular fa-sun"></i>' : '<i class="fa-regular fa-moon"></i>';
+        });
+
+        fill(); renderBlack();
+    </script>
+    <script src="search.js"></script>
+</body>
+</html>

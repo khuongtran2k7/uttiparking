@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm soát đầu ra - Hệ thống Quản lý Bãi đỗ xe UTT</title>
+
+    <!-- Font Google: Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS chung (luôn đặt trước) -->
+    <link rel="stylesheet" href="index.css">
+
+    <!-- Nếu muốn tách riêng CSS cho trang này, bỏ comment dòng dưới và tạo file checkin-checkout.css -->
+    <!-- <link rel="stylesheet" href="checkin-checkout.css"> -->
+
+    <style>
+        .page-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .page-top-bar h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .page-top-bar p {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .btn-back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            background-color: var(--bg-card);
+            color: var(--utt-navy);
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        [data-theme="dark"] .btn-back-home {
+            color: var(--utt-orange);
+        }
+
+        .btn-back-home:hover {
+            border-color: var(--utt-navy);
+            transform: translateY(-1px);
+        }
+
+        /* ================= RFID ================= */
+        .rfid-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px 24px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 20px;
+        }
+
+        .rfid-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .rfid-card-head h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rfid-card-head h3 i {
+            color: var(--utt-orange);
+        }
+
+        .rfid-card-head span {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .rfid-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .rfid-field {
+            flex: 1 1 220px;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .rfid-field label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .rfid-field input,
+        .rfid-field select {
+            height: 44px;
+            padding: 0 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 14px;
+            min-width: 0;
+        }
+
+        .rfid-field input:focus,
+        .rfid-field select:focus {
+            outline: 2px solid var(--utt-orange);
+            outline-offset: 1px;
+        }
+
+        .rfid-uid {
+            display: flex;
+            gap: 8px;
+        }
+
+        .rfid-uid input {
+            flex: 1;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .rfid-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .rfid-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 0 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .rfid-btn:hover {
+            transform: translateY(-1px);
+            border-color: var(--utt-navy);
+        }
+
+        .rfid-btn.main {
+            background-color: var(--utt-orange);
+            border-color: var(--utt-orange);
+            color: #1b2430;
+        }
+
+        .rfid-btn.navy {
+            background-color: var(--utt-navy);
+            border-color: var(--utt-navy);
+            color: #ffffff;
+        }
+
+        .rfid-btn.danger {
+            color: #b91c1c;
+            border-color: #fca5a5;
+        }
+
+        [data-theme="dark"] .rfid-btn.danger {
+            color: #f87171;
+            border-color: #7f1d1d;
+        }
+
+        .rfid-btn.sm {
+            min-height: 34px;
+            padding: 0 12px;
+            font-size: 13px;
+        }
+
+        .rfid-result {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            margin-top: 16px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .rfid-result.ok {
+            display: flex;
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .rfid-result.err {
+            display: flex;
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        [data-theme="dark"] .rfid-result.ok {
+            background-color: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+        }
+
+        [data-theme="dark"] .rfid-result.err {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+
+        .rfid-table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+
+        .rfid-table {
+            width: 100%;
+            min-width: 760px;
+            border-collapse: collapse;
+            font-size: 14px;
+            text-align: left;
+            color: var(--text-primary);
+        }
+
+        .rfid-table th {
+            padding: 12px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            background-color: rgba(148, 163, 184, 0.12);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .rfid-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .rfid-table tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .rfid-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .rfid-tag.ok {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .rfid-tag.lock {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        [data-theme="dark"] .rfid-tag.ok {
+            background-color: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+        }
+
+        [data-theme="dark"] .rfid-tag.lock {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+
+        .rfid-row-actions {
+            display: flex;
+            gap: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <img src="https://utt.edu.vn/uploads/file-manager/images/Logo%20UTT_logo-40x60-xanh.png"
+                 alt="Logo UTT" class="brand-logo"
+                 onerror="this.style.display='none'">
+            <div class="brand-text">
+                <span class="brand-title">UTT PARKING</span>
+                <span class="brand-subtitle">Công nghệ GTVT</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <div class="menu-label">Menu chính</div>
+
+            <a href="index.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Trang chủ</span>
+            </a>
+            <a href="checkin-checkout.html" class="nav-item active">
+                <i class="fa-solid fa-car-side"></i>
+                <span>Quản lý xe vào / ra</span>
+            </a>
+            <a href="map.html" class="nav-item">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <span>Sơ đồ bãi đỗ</span>
+            </a>
+            <a href="tickets.html" class="nav-item">
+                <i class="fa-solid fa-ticket"></i>
+                <span>Đăng ký vé tháng</span>
+            </a>
+            <a href="vehicles.html" class="nav-item">
+                <i class="fa-solid fa-motorcycle"></i>
+                <span>Phương tiện sinh viên</span>
+            </a>
+            <a href="reports.html" class="nav-item">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Thống kê & Doanh thu</span>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Cấu hình hệ thống</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-avatar-sm">ĐT</div>
+            <div class="user-info">
+                <div class="name"></div>
+                <div class="role">76DCHT22 · UTT</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ================= MAIN WRAPPER ================= -->
+    <div class="main-wrapper">
+
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="btn-menu-mobile" id="menuToggle" aria-label="Mở menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Tìm kiếm...">
+                </div>
+            </div>
+
+            <div class="header-right">
+                <button class="icon-btn" id="themeToggle" title="Chuyển đổi giao diện Sáng / Tối">
+                    <i class="fa-regular fa-moon"></i>
+                </button>
+                <div class="profile-chip">
+                    <div class="profile-avatar">ĐT</div>
+                    <span class="profile-name">Khương Đức Thắng</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Nội dung chính -->
+        <main class="content-area">
+            <div class="page-top-bar">
+                <div>
+                    <h1>Quản lý xe vào / ra</h1>
+                    <p>Quét thẻ RFID, đối chiếu biển số và quản lý thẻ của chủ xe.</p>
+                </div>
+                <a href="index.html" class="btn-back-home">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Quay lại Trang chủ
+                </a>
+            </div>
+
+            <!-- ============ KHU VỰC FORM: Thẻ RFID ============ -->
+            <section class="rfid-card">
+                <div class="rfid-card-head">
+                    <h3><i class="fa-solid fa-id-card"></i> Thao tác với thẻ RFID</h3>
+                    <span>Bước 1: quét thẻ. Bước 2: kiểm tra biển số rồi xác nhận vào / ra.</span>
+                </div>
+
+                <form id="rfidForm" onsubmit="return false">
+                    <div class="rfid-row">
+                        <div class="rfid-field">
+                            <label for="rfidUid">Mã thẻ RFID (UID)</label>
+                            <div class="rfid-uid">
+                                <input id="rfidUid" type="text" placeholder="Chưa quét thẻ" readonly>
+                                <button type="button" class="rfid-btn navy" id="btnScan">
+                                    <i class="fa-solid fa-tower-broadcast"></i> Quét thẻ
+                                </button>
+                            </div>
+                        </div>
+                        <div class="rfid-field">
+                            <label for="rfidPlate">Biển số xe</label>
+                            <input id="rfidPlate" type="text" placeholder="VD: 29A-123.45">
+                        </div>
+                        <div class="rfid-field">
+                            <label for="rfidOwner">Chủ thẻ</label>
+                            <input id="rfidOwner" type="text" placeholder="Họ tên / mã sinh viên">
+                        </div>
+                        <div class="rfid-field">
+                            <label for="rfidType">Loại thẻ</label>
+                            <select id="rfidType">
+                                <option>Thẻ tháng</option>
+                                <option>Thẻ vãng lai</option>
+                                <option>Thẻ sinh viên</option>
+                                <option>Thẻ cán bộ</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="rfid-result" id="rfidResult" role="status"></div>
+
+                    <div class="rfid-actions">
+                        <button type="button" class="rfid-btn main" id="btnIn">
+                            <i class="fa-solid fa-right-to-bracket"></i> Xác nhận xe vào
+                        </button>
+                        <button type="button" class="rfid-btn main" id="btnOut">
+                            <i class="fa-solid fa-right-from-bracket"></i> Xác nhận xe ra
+                        </button>
+                        <button type="button" class="rfid-btn navy" id="btnRegister">
+                            <i class="fa-solid fa-plus"></i> Đăng ký thẻ mới
+                        </button>
+                        <button type="button" class="rfid-btn" id="btnRenew">
+                            <i class="fa-solid fa-calendar-plus"></i> Gia hạn thẻ
+                        </button>
+                        <button type="button" class="rfid-btn danger" id="btnLock">
+                            <i class="fa-solid fa-lock"></i> Khóa thẻ
+                        </button>
+                        <button type="button" class="rfid-btn danger" id="btnLost">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Báo mất thẻ
+                        </button>
+                        <button type="button" class="rfid-btn" id="btnReset">
+                            <i class="fa-solid fa-rotate-right"></i> Làm mới
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ============ KHU VỰC BẢNG: Danh sách thẻ ============ -->
+            <section class="rfid-card">
+                <div class="rfid-card-head">
+                    <h3><i class="fa-solid fa-table-list"></i> Danh sách thẻ RFID</h3>
+                    <span>Dữ liệu mẫu. Sau này kết nối với Spring Boot và SQL.</span>
+                </div>
+                <div class="rfid-table-wrap">
+                    <table class="rfid-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Mã thẻ</th>
+                                <th scope="col">Chủ thẻ</th>
+                                <th scope="col">Biển số</th>
+                                <th scope="col">Loại thẻ</th>
+                                <th scope="col">Hạn dùng</th>
+                                <th scope="col">Trạng thái</th>
+                                <th scope="col">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rfidBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer class="page-footer">
+            © 2026 Trường Đại học Công nghệ Giao thông Vận tải (UTT) — Hệ thống Quản lý Bãi đỗ xe Thông minh.
+        </footer>
+    </div>
+
+    <!-- JS giao diện (menu mobile & Dark Mode) -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlEl = document.documentElement;
+
+        menuToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+            htmlEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            themeToggle.innerHTML = isDark
+                ? '<i class="fa-regular fa-moon"></i>'
+                : '<i class="fa-regular fa-sun"></i>';
+        });
+    </script>
+
+    <!-- JS chức năng thẻ RFID -->
+    <script>
+        /* Dữ liệu mẫu. Sau này thay bằng fetch("http://localhost:8080/api/the-rfid") từ Spring Boot. */
+        const cards = [
+            { uid: "04:A3:7F:2B:91", owner: "Nguyễn Văn A", plate: "29A-123.45", type: "Thẻ tháng",     exp: "31/12/2026", locked: false },
+            { uid: "04:11:C8:5D:02", owner: "Trần Thị B",   plate: "30F-567.89", type: "Thẻ sinh viên", exp: "30/06/2027", locked: false }
+        ];
+
+        const $ = (id) => document.getElementById(id);
+
+        /* Chống chèn mã HTML khi hiển thị dữ liệu người dùng nhập */
+        function esc(s) {
+            return String(s).replace(/[&<>"']/g, (ch) => (
+                { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]
+            ));
+        }
+
+        function normPlate(s) {
+            return String(s).toUpperCase().replace(/\s+/g, "");
+        }
+
+        function showResult(ok, text) {
+            const r = $("rfidResult");
+            r.className = "rfid-result " + (ok ? "ok" : "err");
+            r.innerHTML = '<i class="fa-solid ' + (ok ? "fa-circle-check" : "fa-circle-xmark") + '"></i><span>' + esc(text) + "</span>";
+        }
+
+        function renderTable() {
+            $("rfidBody").innerHTML = cards.map((c, i) => `
+                <tr>
+                    <td><b>${esc(c.uid)}</b></td>
+                    <td>${esc(c.owner)}</td>
+                    <td>${esc(c.plate)}</td>
+                    <td>${esc(c.type)}</td>
+                    <td>${esc(c.exp)}</td>
+                    <td><span class="rfid-tag ${c.locked ? "lock" : "ok"}">${c.locked ? "Đã khóa" : "Hoạt động"}</span></td>
+                    <td>
+                        <div class="rfid-row-actions">
+                            <button type="button" class="rfid-btn sm" onclick="pickCard(${i})">
+                                <i class="fa-solid fa-hand-pointer"></i> Chọn
+                            </button>
+                            <button type="button" class="rfid-btn sm danger" onclick="toggleLock(${i})">
+                                <i class="fa-solid ${c.locked ? "fa-lock-open" : "fa-lock"}"></i> ${c.locked ? "Mở khóa" : "Khóa"}
+                            </button>
+                        </div>
+                    </td>
+                </tr>`).join("");
+        }
+
+        function pickCard(i) {
+            const c = cards[i];
+            $("rfidUid").value = c.uid;
+            $("rfidPlate").value = c.plate;
+            $("rfidOwner").value = c.owner;
+            $("rfidType").value = c.type;
+        }
+
+        function toggleLock(i) {
+            cards[i].locked = !cards[i].locked;
+            renderTable();
+        }
+
+        function findCard() {
+            return cards.find((c) => c.uid === $("rfidUid").value);
+        }
+
+        /* Quét thẻ: hiện giả lập bằng UID ngẫu nhiên. Khi có đầu đọc thật, nhận UID từ backend. */
+        $("btnScan").onclick = () => {
+            const hex = () => Math.floor(Math.random() * 256).toString(16).toUpperCase().padStart(2, "0");
+            $("rfidUid").value = ["04", hex(), hex(), hex(), hex()].join(":");
+            const c = findCard();
+            if (c) { pickCard(cards.indexOf(c)); showResult(true, "Đã nhận thẻ của " + c.owner); }
+            else { showResult(false, "Thẻ chưa đăng ký trong hệ thống"); }
+        };
+
+        function confirmPass(direction) {
+            const c = findCard();
+            if (!c) return showResult(false, "Chưa có thẻ hợp lệ. Hãy quét thẻ trước.");
+            if (c.locked) return showResult(false, "Thẻ đang bị khóa, không cho xe " + direction);
+            if (normPlate($("rfidPlate").value) !== normPlate(c.plate)) return showResult(false, "Biển số không khớp với thẻ");
+            showResult(true, "Biển số khớp. Cho phép xe " + direction);
+            /* TODO: gửi POST lên Spring Boot để ghi nhật ký xe ra vào */
+        }
+        $("btnIn").onclick = () => confirmPass("vào");
+        $("btnOut").onclick = () => confirmPass("ra");
+
+        $("btnRegister").onclick = () => {
+            const uid = $("rfidUid").value;
+            const plate = $("rfidPlate").value.trim();
+            const owner = $("rfidOwner").value.trim();
+            if (!uid || !plate || !owner) return showResult(false, "Cần quét thẻ và nhập đủ biển số, chủ thẻ");
+            if (findCard()) return showResult(false, "Thẻ này đã được đăng ký");
+            cards.push({ uid, owner, plate, type: $("rfidType").value, exp: "31/12/2027", locked: false });
+            renderTable();
+            showResult(true, "Đã đăng ký thẻ mới");
+        };
+
+        $("btnRenew").onclick = () => {
+            const c = findCard();
+            if (!c) return showResult(false, "Chọn hoặc quét thẻ cần gia hạn");
+            c.exp = "31/12/2027";
+            renderTable();
+            showResult(true, "Đã gia hạn thẻ đến 31/12/2027");
+        };
+
+        $("btnLock").onclick = () => {
+            const c = findCard();
+            if (!c) return showResult(false, "Chọn hoặc quét thẻ cần khóa");
+            c.locked = true;
+            renderTable();
+            showResult(true, "Đã khóa thẻ");
+        };
+
+        $("btnLost").onclick = () => {
+            const c = findCard();
+            if (!c) return showResult(false, "Chọn hoặc quét thẻ bị mất");
+            c.locked = true;
+            renderTable();
+            showResult(true, "Đã báo mất. Thẻ này không còn dùng được");
+        };
+
+        $("btnReset").onclick = () => {
+            $("rfidForm").reset();
+            $("rfidUid").value = "";
+            $("rfidResult").className = "rfid-result";
+        };
+
+        renderTable();
+    </script>
+</body>
+</html>

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng dẫn &amp; Đánh giá trải nghiệm — UTT Parking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        :root {
+            --s-navy: var(--utt-navy, #0b3270);
+            --s-orange: var(--utt-orange, #f26f21);
+            --s-card: var(--bg-card, #ffffff);
+            --s-text: var(--text-primary, #1e293b);
+            --s-muted: var(--text-secondary, #64748b);
+            --s-border: var(--border-color, #e2e8f0);
+            --s-shadow: var(--shadow-sm, 0 2px 8px rgba(15, 23, 42, 0.06));
+            --s-soft: rgba(11, 50, 112, 0.06);
+            --s-success: #15803d;
+            --s-success-bg: rgba(21, 128, 61, 0.12);
+            --s-warning: #b45309;
+            --s-warning-bg: rgba(217, 119, 6, 0.14);
+            --s-danger: #b91c1c;
+            --s-danger-bg: rgba(220, 38, 38, 0.12);
+        }
+        [data-theme="dark"] {
+            --s-soft: rgba(242, 111, 33, 0.12);
+            --s-success: #4ade80;
+            --s-success-bg: rgba(74, 222, 128, 0.14);
+            --s-warning: #fbbf24;
+            --s-warning-bg: rgba(251, 191, 36, 0.14);
+            --s-danger: #f87171;
+            --s-danger-bg: rgba(248, 113, 113, 0.16);
+        }
+        .page-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+        .page-top-bar h1 { font-size: 22px; font-weight: 700; color: var(--s-text); margin: 0; }
+        .page-top-bar p { font-size: 13.5px; color: var(--s-muted); margin-top: 3px; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 15px; border-radius: 10px; font-family: inherit; font-size: 13.5px; font-weight: 600; border: 1px solid transparent; cursor: pointer; text-decoration: none; transition: all 0.2s; min-height: 40px; }
+        .btn-primary { background: var(--s-navy); color: #fff; }
+        [data-theme="dark"] .btn-primary { background: var(--s-orange); color: #0f172a; }
+        .btn-primary:hover { opacity: 0.92; }
+        .btn-outline { background: var(--s-card); color: var(--s-text); border-color: var(--s-border); }
+        .btn-outline:hover { border-color: var(--s-navy); color: var(--s-navy); }
+        [data-theme="dark"] .btn-outline:hover { border-color: var(--s-orange); color: var(--s-orange); }
+        .btn-sm { padding: 6px 11px; font-size: 12.5px; min-height: 34px; border-radius: 8px; }
+        .support-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 20px; scrollbar-width: none; }
+        .support-tabs::-webkit-scrollbar { display: none; }
+        .support-tab { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--s-border); background: var(--s-card); color: var(--s-muted); font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .support-tab.active { background: var(--s-navy); color: #fff; border-color: var(--s-navy); }
+        [data-theme="dark"] .support-tab.active { background: var(--s-orange); color: #0f172a; border-color: var(--s-orange); }
+        .admin-pill { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: rgba(242, 111, 33, 0.2); color: var(--s-orange); font-weight: 700; }
+        .support-tab.active .admin-pill { background: rgba(255, 255, 255, 0.25); color: #fff; }
+        [data-theme="dark"] .support-tab.active .admin-pill { background: rgba(15, 23, 42, 0.22); color: #0f172a; }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+        .card { background: var(--s-card); border: 1px solid var(--s-border); border-radius: 14px; padding: 20px; box-shadow: var(--s-shadow); margin-bottom: 18px; }
+        .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .card-title { font-size: 16px; font-weight: 700; color: var(--s-text); margin: 0; display: flex; align-items: center; gap: 8px; }
+        .card-subtitle { font-size: 12.5px; color: var(--s-muted); }
+        .features-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .feature-item { border: 1px solid var(--s-border); border-radius: 12px; padding: 15px; background: var(--s-card); }
+        .feature-icon { width: 38px; height: 38px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: var(--s-soft); color: var(--s-navy); font-size: 17px; margin-bottom: 10px; }
+        [data-theme="dark"] .feature-icon { color: var(--s-orange); }
+        .feature-item h3 { margin: 0 0 5px; font-size: 14.5px; color: var(--s-text); }
+        .feature-item p { margin: 0; font-size: 13px; color: var(--s-muted); line-height: 1.5; }
+        .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .video-card { border: 1px solid var(--s-border); border-radius: 12px; padding: 14px; background: var(--s-card); }
+        .video-card h3 { font-size: 14.5px; margin: 0 0 4px; color: var(--s-text); }
+        .video-card .video-desc { font-size: 12.5px; color: var(--s-muted); margin-bottom: 10px; }
+        .video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px solid var(--s-border); background: linear-gradient(135deg, #0b3270 0%, #1e4d92 100%); display: flex; align-items: center; justify-content: center; }
+        .video-placeholder { text-align: center; color: #fff; padding: 18px; }
+        .video-placeholder i { font-size: 38px; color: #f26f21; margin-bottom: 8px; }
+        .video-placeholder strong { display: block; font-size: 14px; margin-bottom: 4px; }
+        .video-placeholder span { font-size: 12px; opacity: 0.85; }
+        .video-url-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+        .faq-item { border: 1px solid var(--s-border); border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+        .faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 15px; border: none; background: var(--s-card); color: var(--s-text); font-family: inherit; font-size: 13.5px; font-weight: 600; text-align: left; cursor: pointer; }
+        .faq-q:hover { background: var(--s-soft); }
+        .faq-a { display: none; padding: 0 15px 14px; font-size: 13px; color: var(--s-muted); line-height: 1.55; background: var(--s-card); }
+        .faq-item.open .faq-a { display: block; }
+        .faq-item.open .faq-q i { transform: rotate(180deg); }
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+        .form-group label { font-size: 13.5px; font-weight: 600; color: var(--s-text); }
+        .form-control { width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--s-border); background: var(--s-card); color: var(--s-text); font-family: inherit; font-size: 13.5px; box-sizing: border-box; }
+        textarea.form-control { min-height: 110px; resize: vertical; }
+        .star-picker { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .star-btn { border: 1px solid var(--s-border); background: var(--s-card); color: #cbd5e1; width: 42px; height: 42px; border-radius: 10px; font-size: 20px; cursor: pointer; transition: all 0.15s; }
+        .star-btn.active { color: #f59e0b; border-color: #f59e0b; background: rgba(245, 158, 11, 0.12); }
+        .rating-label { font-size: 13.5px; font-weight: 600; color: var(--s-text); margin-left: 4px; }
+        .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 9px; }
+        .check-chip { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--s-border); border-radius: 10px; font-size: 13px; color: var(--s-text); cursor: pointer; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+        .kpi-item { background: var(--s-card); border: 1px solid var(--s-border); border-radius: 14px; padding: 15px; box-shadow: var(--s-shadow); }
+        .kpi-label { font-size: 12.5px; color: var(--s-muted); margin-bottom: 6px; }
+        .kpi-value { font-size: 25px; font-weight: 700; color: var(--s-text); }
+        .charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+        .bar-row { display: grid; grid-template-columns: 78px 1fr 64px; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; color: var(--s-text); }
+        .bar-row.feature-row { grid-template-columns: 170px 1fr 40px; }
+        .bar-track { height: 10px; background: var(--s-border); border-radius: 999px; overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 999px; background: var(--s-navy); transition: width 0.35s ease; }
+        [data-theme="dark"] .bar-fill { background: var(--s-orange); }
+        .bar-fill.gold { background: #f59e0b; }
+        .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+        .table-wrap { width: 100%; overflow-x: auto; }
+        table.data-table { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 13.5px; }
+        .data-table th, .data-table td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--s-border); color: var(--s-text); vertical-align: top; }
+        .data-table th { font-size: 12.5px; font-weight: 700; color: var(--s-muted); background: var(--s-soft); white-space: nowrap; }
+        .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+        .badge-success { background: var(--s-success-bg); color: var(--s-success); }
+        .badge-warning { background: var(--s-warning-bg); color: var(--s-warning); }
+        .badge-danger { background: var(--s-danger-bg); color: var(--s-danger); }
+        .badge-neutral { background: var(--s-soft); color: var(--s-muted); }
+        .notice-bar { padding: 11px 14px; border-radius: 10px; background: var(--s-soft); border: 1px solid var(--s-border); font-size: 13px; color: var(--s-text); margin-bottom: 16px; }
+        .toast-wrap { position: fixed; right: 18px; bottom: 20px; z-index: 1400; display: flex; flex-direction: column; gap: 8px; }
+        .toast { padding: 11px 15px; border-radius: 10px; color: #fff; font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+        .toast.success { background: #15803d; }
+        .toast.error { background: #b91c1c; }
+        .toast.info { background: #0b3270; }
+        @media (max-width: 1024px) { .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .charts-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) { .features-grid, .video-grid, .form-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <img src="https://utt.edu.vn/uploads/file-manager/images/Logo%20UTT_logo-40x60-xanh.png" alt="Logo UTT" class="brand-logo" onerror="this.style.display='none'">
+            <div class="brand-text">
+                <span class="brand-title">UTT PARKING</span>
+                <span class="brand-subtitle">Công nghệ GTVT</span>
+            </div>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="menu-label">Menu chính</div>
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Trang chủ</span></a>
+            <a href="checkin-checkout.html" class="nav-item"><i class="fa-solid fa-car-side"></i><span>Quản lý xe vào / ra</span></a>
+            <a href="map.html" class="nav-item"><i class="fa-solid fa-map-location-dot"></i><span>Sơ đồ bãi đỗ</span></a>
+            <a href="tickets.html" class="nav-item"><i class="fa-solid fa-ticket"></i><span>Đăng ký vé tháng</span></a>
+            <a href="vehicles.html" class="nav-item"><i class="fa-solid fa-motorcycle"></i><span>Phương tiện sinh viên</span></a>
+            <a href="reports.html" class="nav-item"><i class="fa-solid fa-chart-line"></i><span>Thống kê &amp; Doanh thu</span></a>
+            <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i><span>Cài đặt</span></a>
+            <div class="menu-label" style="margin-top:14px">Người dùng &amp; Hỗ trợ</div>
+            <a href="nguoidung.html" class="nav-item active"><i class="fa-solid fa-circle-question"></i><span>Hướng dẫn &amp; Đánh giá</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-avatar-sm">ĐT</div>
+            <div class="user-info">
+                <div class="name">Khương Đức Thắng</div>
+                <div class="role">Lớp 76DCHT22 · UTT</div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="btn-menu-mobile" id="menuToggle" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="topSearch" placeholder="Tìm nhanh hướng dẫn, FAQ...">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" id="themeToggle" title="Chuyển đổi giao diện Sáng / Tối"><i class="fa-regular fa-moon"></i></button>
+                <div class="profile-chip">
+                    <div class="profile-avatar">ĐT</div>
+                    <span class="profile-name">Khương Đức Thắng</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-area">
+            <div class="page-top-bar">
+                <div>
+                    <h1>Hướng dẫn &amp; Đánh giá trải nghiệm</h1>
+                    <p>Tài liệu sử dụng nhanh, video minh họa, biểu mẫu khảo sát/báo lỗi và bảng tổng hợp dành cho Admin.</p>
+                </div>
+                <a href="index.html" class="btn btn-outline"><i class="fa-solid fa-house"></i>Về Trang chủ</a>
+            </div>
+
+            <div class="support-tabs" role="tablist">
+                <button class="support-tab active" data-tab="guide"><i class="fa-solid fa-book-open"></i>Hướng dẫn &amp; FAQ</button>
+                <button class="support-tab" data-tab="feedback"><i class="fa-solid fa-comment-dots"></i>Góp ý, Báo lỗi &amp; Khảo sát</button>
+                <button class="support-tab" data-tab="admin"><i class="fa-solid fa-chart-column"></i>Tổng hợp đánh giá <span class="admin-pill">Admin</span></button>
+            </div>
+
+            <section class="tab-panel active" id="tab-guide">
+                <div class="card">
+                    <div class="card-header"><h2 class="card-title"><i class="fa-solid fa-compass"></i>Tóm tắt các tính năng chính</h2></div>
+                    <div class="features-grid">
+                        <div class="feature-item"><div class="feature-icon"><i class="fa-solid fa-square-parking"></i></div><h3>Xem chỗ trống Khu A / B</h3><p>Kiểm tra nhanh tỷ lệ lấp đầy, đặt trước hoặc khóa bảo trì từng ô đỗ trên sơ đồ.</p></div>
+                        <div class="feature-item"><div class="feature-icon"><i class="fa-solid fa-car-side"></i></div><h3>Làn xe vào / ra RFID</h3><p>Quét thẻ, chụp biển số, đối chiếu biển vào/ra, tính phí qua đêm và in vé/biên lai.</p></div>
+                        <div class="feature-item"><div class="feature-icon"><i class="fa-solid fa-ticket"></i></div><h3>Vé tháng &amp; Đồng bộ thẻ</h3><p>Đăng ký, duyệt, gia hạn vé tháng, tự cập nhật hạn thẻ RFID và in biên lai.</p></div>
+                        <div class="feature-item"><div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div><h3>Thống kê &amp; Doanh thu</h3><p>Biểu đồ doanh thu theo ngày và theo loại xe, lọc khoảng ngày, in và xuất CSV.</p></div>
+                        <div class="feature-item"><div class="feature-icon"><i class="fa-solid fa-gear"></i></div><h3>Cấu hình &amp; Blacklist</h3><p>Tùy chỉnh biểu phí, sức chứa, giờ mở/đóng cửa, danh sách đen và sao lưu JSON.</p></div>
+                        <div class="feature-item"><div class="feature-icon"><i class="fa-solid fa-moon"></i></div><h3>Giao diện Sáng / Tối</h3><p>Ghi nhớ chế độ hiển thị và tìm kiếm nhanh toàn hệ thống bằng phím "/".</p></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title"><i class="fa-solid fa-circle-play"></i>Video giới thiệu &amp; Hướng dẫn sử dụng</h2>
+                            <div class="card-subtitle">Admin có thể tải lên file video trực tiếp khi mở khóa quyền Admin.</div>
+                        </div>
+                    </div>
+                    <div class="video-grid">
+                        <div class="video-card">
+                            <h3>Video 1: Giới thiệu hệ thống UTT Parking</h3>
+                            <div class="video-desc">Tổng quan bài toán, kiến trúc và lợi ích của hệ thống bãi đỗ xe thông minh.</div>
+                            <div class="video-frame" id="videoFrame1"><div class="video-placeholder"><i class="fa-solid fa-film"></i><strong>Chưa có video giới thiệu</strong><span>Admin có thể tải lên file MP4 / WebM</span></div></div>
+                            <div class="video-url-row admin-only" style="display:none;align-items:center">
+                                <label class="btn btn-primary btn-sm" style="cursor:pointer"><i class="fa-solid fa-upload"></i>Tải video lên<input type="file" accept="video/*" data-upload="1" hidden></label>
+                                <button type="button" class="btn btn-outline btn-sm" data-clear-video="1"><i class="fa-solid fa-trash"></i>Xóa video</button>
+                                <span id="videoMeta1" style="font-size:12px;color:var(--s-muted)"></span>
+                            </div>
+                        </div>
+                        <div class="video-card">
+                            <h3>Video 2: Hướng dẫn sử dụng chi tiết</h3>
+                            <div class="video-desc">Thao tác quét thẻ vào/ra, quản lý ô đỗ, gia hạn vé tháng và cấu hình.</div>
+                            <div class="video-frame" id="videoFrame2"><div class="video-placeholder"><i class="fa-solid fa-film"></i><strong>Chưa có video hướng dẫn</strong><span>Admin có thể tải lên file MP4 / WebM</span></div></div>
+                            <div class="video-url-row admin-only" style="display:none;align-items:center">
+                                <label class="btn btn-primary btn-sm" style="cursor:pointer"><i class="fa-solid fa-upload"></i>Tải video lên<input type="file" accept="video/*" data-upload="2" hidden></label>
+                                <button type="button" class="btn btn-outline btn-sm" data-clear-video="2"><i class="fa-solid fa-trash"></i>Xóa video</button>
+                                <span id="videoMeta2" style="font-size:12px;color:var(--s-muted)"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fa-solid fa-comments"></i>Câu hỏi thường gặp (FAQ)</h2>
+                        <input type="text" id="faqSearch" class="form-control" style="max-width: 280px;" placeholder="Tìm trong FAQ...">
+                    </div>
+                    <div id="faqList"></div>
+                </div>
+            </section>
+
+            <section class="tab-panel" id="tab-feedback">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title"><i class="fa-solid fa-pen-to-square"></i>Biểu mẫu góp ý, báo lỗi &amp; khảo sát trải nghiệm thử</h2>
+                            <div class="card-subtitle">Phản hồi của bạn giúp cải thiện hệ thống và làm minh chứng đánh giá thực tế của dự án.</div>
+                        </div>
+                    </div>
+
+                    <div id="fbResultBanner" style="display:none; margin-bottom:14px;" class="notice-bar"></div>
+
+                    <form id="feedbackForm">
+                        <div class="form-group">
+                            <label>1. Mức độ hài lòng tổng thể *</label>
+                            <div class="star-picker" id="starPicker">
+                                <button type="button" class="star-btn active" data-star="1" aria-label="1 sao"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" class="star-btn active" data-star="2" aria-label="2 sao"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" class="star-btn active" data-star="3" aria-label="3 sao"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" class="star-btn active" data-star="4" aria-label="4 sao"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" class="star-btn active" data-star="5" aria-label="5 sao"><i class="fa-solid fa-star"></i></button>
+                                <span class="rating-label" id="ratingLabel">5/5 — Rất hài lòng</span>
+                            </div>
+                            <input type="hidden" id="ratingValue" value="5">
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fbType">2. Loại phản hồi *</label>
+                                <select id="fbType" class="form-control" required>
+                                    <option value="Đánh giá trải nghiệm">Đánh giá trải nghiệm</option>
+                                    <option value="Báo lỗi kỹ thuật">Báo lỗi kỹ thuật</option>
+                                    <option value="Đề xuất cải tiến">Đề xuất cải tiến</option>
+                                    <option value="Góp ý khác">Góp ý khác</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="fbContact">Email / SĐT liên hệ (không bắt buộc)</label>
+                                <input type="text" id="fbContact" class="form-control" placeholder="Để admin phản hồi khi cần xác minh lỗi">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>3. Tính năng đã trải nghiệm</label>
+                            <div class="checkbox-grid" id="fbFeatures">
+                                <label class="check-chip"><input type="checkbox" value="Xem chỗ trống Khu A/B">Xem chỗ trống Khu A/B</label>
+                                <label class="check-chip"><input type="checkbox" value="Quản lý xe vào / ra">Quản lý xe vào / ra</label>
+                                <label class="check-chip"><input type="checkbox" value="Đăng ký / gia hạn vé tháng">Đăng ký / gia hạn vé tháng</label>
+                                <label class="check-chip"><input type="checkbox" value="Thống kê & Doanh thu">Thống kê &amp; Doanh thu</label>
+                                <label class="check-chip"><input type="checkbox" value="Cấu hình hệ thống">Cấu hình hệ thống</label>
+                                <label class="check-chip"><input type="checkbox" value="Hướng dẫn & FAQ">Hướng dẫn &amp; FAQ</label>
+                                <label class="check-chip"><input type="checkbox" value="Giao diện Mobile & Dark Mode">Giao diện Mobile &amp; Dark Mode</label>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group"><label for="fbName">Họ tên (bỏ trống nếu gửi ẩn danh)</label><input type="text" id="fbName" class="form-control" placeholder="VD: Nguyễn Văn A"></div>
+                            <div class="form-group"><label for="fbClass">Lớp / Vai trò</label><input type="text" id="fbClass" class="form-control" placeholder="VD: 76DCHT22 / Giảng viên"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fbContent">4. Mô tả lỗi, trải nghiệm hoặc đề xuất cải tiến *</label>
+                            <textarea id="fbContent" class="form-control" placeholder="Mô tả cụ thể bước gặp lỗi (nếu có) hoặc tính năng bạn muốn cải thiện..." required></textarea>
+                        </div>
+
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i>Gửi đánh giá</button>
+                            <button type="reset" class="btn btn-outline" id="btnResetForm">Làm mới biểu mẫu</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="tab-panel" id="tab-admin">
+                <div id="adminLockBox" class="card">
+                    <h3 class="card-title" style="margin-bottom:10px"><i class="fa-solid fa-lock"></i>Khu vực tổng hợp đánh giá dành cho Admin</h3>
+                    <p style="font-size:13.5px;color:var(--s-muted);margin-bottom:14px">Nhập mã PIN Admin để xem thống kê đánh giá, xử lý phản hồi, quản lý video hướng dẫn và xuất CSV. (Mặc định: <code>1234</code>, đồng bộ với mục Cài đặt)</p>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                        <input id="adminPinInput" type="password" class="form-control" style="max-width:200px" placeholder="Nhập mã PIN...">
+                        <button type="button" class="btn btn-primary" id="btnUnlockAdmin"><i class="fa-solid fa-unlock"></i>Mở khóa</button>
+                    </div>
+                </div>
+
+                <div id="adminDashboard" style="display:none;">
+                    <div class="notice-bar" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+                        <span><i class="fa-solid fa-circle-info"></i> Đã mở khóa quyền Admin — Có thể tải video lên Hướng dẫn, đổi trạng thái phản hồi và xuất CSV.</span>
+                        <button type="button" class="btn btn-outline btn-sm" id="btnLockAdmin"><i class="fa-solid fa-lock"></i>Khóa lại</button>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-item"><div class="kpi-label">Tổng số đánh giá</div><div class="kpi-value" id="kpiTotal">0</div></div>
+                        <div class="kpi-item"><div class="kpi-label">Điểm trung bình</div><div class="kpi-value" id="kpiAvg">0.0 ★</div></div>
+                        <div class="kpi-item"><div class="kpi-label">Tỷ lệ hài lòng (≥4★)</div><div class="kpi-value" id="kpiSatisfied">0%</div></div>
+                        <div class="kpi-item"><div class="kpi-label">Báo lỗi / Chờ xử lý</div><div class="kpi-value" id="kpiPendingBugs">0</div></div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="card" style="margin-bottom:0;"><h3 class="card-title" style="margin-bottom:14px;"><i class="fa-solid fa-star"></i>Phân bố mức sao</h3><div id="ratingBars"></div></div>
+                        <div class="card" style="margin-bottom:0;"><h3 class="card-title" style="margin-bottom:14px;"><i class="fa-solid fa-sliders"></i>Mức độ quan tâm theo tính năng</h3><div id="featureBars"></div></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title"><i class="fa-solid fa-table"></i>Danh sách phản hồi &amp; báo lỗi chi tiết</h3>
+                            <button type="button" class="btn btn-primary btn-sm" id="btnExportCsv"><i class="fa-solid fa-file-csv"></i>Xuất CSV</button>
+                        </div>
+                        <div class="filter-bar">
+                            <input type="text" id="adminSearch" class="form-control" style="max-width:240px;" placeholder="Tìm nội dung, tên, lớp...">
+                            <select id="filterType" class="form-control" style="max-width:190px;">
+                                <option value="ALL">Tất cả loại phản hồi</option>
+                                <option value="Đánh giá trải nghiệm">Đánh giá trải nghiệm</option>
+                                <option value="Báo lỗi kỹ thuật">Báo lỗi kỹ thuật</option>
+                                <option value="Đề xuất cải tiến">Đề xuất cải tiến</option>
+                                <option value="Góp ý khác">Góp ý khác</option>
+                            </select>
+                            <select id="filterStar" class="form-control" style="max-width:150px;">
+                                <option value="ALL">Tất cả mức sao</option>
+                                <option value="5">5 sao</option><option value="4">4 sao</option><option value="3">3 sao</option><option value="2">2 sao</option><option value="1">1 sao</option>
+                            </select>
+                            <select id="filterStatus" class="form-control" style="max-width:165px;">
+                                <option value="ALL">Tất cả trạng thái</option>
+                                <option value="Chờ xử lý">Chờ xử lý</option>
+                                <option value="Đã xử lý">Đã xử lý</option>
+                            </select>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Thời gian</th><th>Người gửi</th><th>Loại</th><th>Sao</th><th>Tính năng</th><th>Nội dung</th><th>Trạng thái</th><th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="feedbackTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="page-footer">
+            © 2026 Trường Đại học Công nghệ Giao thông Vận tải (UTT) — Hệ thống Quản lý Bãi đỗ xe Thông minh.
+        </footer>
+    </div>
+
+    <div class="toast-wrap" id="toastWrap"></div>
+
+    <script>
+        (function () {
+            const STORAGE_KEY = 'utt_parking_feedback_v1';
+            const VIDEO_KEY = 'utt_parking_videos_v1';
+            const RATING_LABELS = { 1: '1/5 — Rất không hài lòng', 2: '2/5 — Chưa hài lòng', 3: '3/5 — Bình thường', 4: '4/5 — Hài lòng', 5: '5/5 — Rất hài lòng' };
+            const FAQ_DATA = [
+                { q: 'Làm sao để kiểm tra chỗ trống nhanh ở Khu A hoặc Khu B?', a: 'Vào mục Sơ đồ bãi đỗ ở menu bên trái. Hệ thống hiển thị số chỗ trống, tỷ lệ lấp đầy, hỗ trợ tìm nhanh ô đỗ/biển số và gợi ý ô trống gần cổng.' },
+                { q: 'Thẻ RFID bị báo lỗi hoặc không nhận khi quét ở làn vào/ra thì xử lý thế nào?', a: 'Kiểm tra lại trạng thái thẻ trong bảng Quản lý thẻ RFID tại trang Quản lý xe vào / ra. Nếu thẻ bị khóa/báo mất hoặc nằm trong Danh sách đen, cần liên hệ cán bộ quản lý bãi đỗ.' },
+                { q: 'Nếu camera nhận diện nhầm biển số thì có sửa tay được không?', a: 'Có. Bạn có thể sửa trực tiếp ở ô Biển số (OCR) và nhập lý do sửa tay để lưu vết vào nhật ký kiểm soát.' },
+                { q: 'Đăng ký hoặc gia hạn vé tháng xong thì thẻ có dùng được ngay không?', a: 'Khi Admin nhấn Duyệt hoặc Gia hạn tại trang Đăng ký vé tháng, hệ thống tự cập nhật hạn dùng thẻ RFID sang trang Quản lý xe vào / ra và ghi nhận giao dịch.' },
+                { q: 'Phím tắt "/" dùng để làm gì?', a: 'Nhấn "/" (hoặc Ctrl/Cmd + K) để đưa con trỏ ngay vào ô tìm kiếm chức năng và dữ liệu ở thanh trên cùng.' }
+            ];
+            const SEED_FEEDBACK = [
+                { id: 'FB-101', createdAt: '2026-12-16T08:30:00', name: 'Nguyễn Minh Quân', roleClass: '76DCHT22', type: 'Đánh giá trải nghiệm', rating: 5, features: ['Xem chỗ trống Khu A/B', 'Quản lý xe vào / ra'], content: 'Giao diện rõ ràng, xem nhanh chỗ trống và mô phỏng quét thẻ vào/ra rất trực quan.', contact: '', status: 'Đã xử lý' },
+                { id: 'FB-102', createdAt: '2026-12-16T14:15:00', name: '', roleClass: 'Sinh viên K75', type: 'Báo lỗi kỹ thuật', rating: 3, features: ['Quản lý xe vào / ra', 'Giao diện Mobile & Dark Mode'], content: 'Trên màn hình hẹp, bảng dữ liệu cần cuộn ngang để xem đầy đủ các cột thao tác.', contact: '0912345678', status: 'Chờ xử lý' },
+                { id: 'FB-103', createdAt: '2026-12-17T09:05:00', name: 'Trần Thu Hà', roleClass: 'Giảng viên', type: 'Đề xuất cải tiến', rating: 4, features: ['Đăng ký / gia hạn vé tháng', 'Thống kê & Doanh thu'], content: 'Nên bổ sung nhắc hạn vé tháng trước ngày hết hạn 7 ngày để sinh viên gia hạn kịp thời.', contact: 'ha.tran@utt.edu.vn', status: 'Chờ xử lý' }
+            ];
+
+            let isAdminUnlocked = false;
+            const loadJson = (k, fb) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } };
+            const saveJson = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+            const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+            const fmtDate = iso => { const d = new Date(iso); return isNaN(d.getTime()) ? iso : d.toLocaleString('vi-VN'); };
+            const getPin = () => { const st = loadJson('utt_settings_v1', {}); return String(st.adminPin || '1234'); };
+
+            function toast(msg, type = 'info') {
+                const wrap = document.getElementById('toastWrap');
+                const el = document.createElement('div');
+                el.className = `toast ${type}`; el.textContent = msg;
+                wrap.appendChild(el);
+                setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2800);
+            }
+
+            let feedbacks = loadJson(STORAGE_KEY, null);
+            if (!Array.isArray(feedbacks)) { feedbacks = SEED_FEEDBACK; saveJson(STORAGE_KEY, feedbacks); }
+
+            // Tabs
+            document.querySelectorAll('.support-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = tab.dataset.tab;
+                    document.querySelectorAll('.support-tab').forEach(t => t.classList.toggle('active', t === tab));
+                    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
+                    if (target === 'admin' && isAdminUnlocked) renderAdmin();
+                });
+            });
+
+            // FAQ
+            function renderFaq(q = '') {
+                const kw = q.trim().toLowerCase();
+                const list = FAQ_DATA.filter(x => !kw || x.q.toLowerCase().includes(kw) || x.a.toLowerCase().includes(kw));
+                document.getElementById('faqList').innerHTML = list.length ? list.map(x => `
+                    <div class="faq-item">
+                        <button type="button" class="faq-q"><span>${esc(x.q)}</span><i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="faq-a">${esc(x.a)}</div>
+                    </div>`).join('') : '<p style="font-size:13px;color:var(--s-muted)">Không tìm thấy câu hỏi phù hợp.</p>';
+                document.querySelectorAll('.faq-q').forEach(btn => btn.addEventListener('click', () => btn.parentElement.classList.toggle('open')));
+            }
+            document.getElementById('faqSearch').addEventListener('input', e => renderFaq(e.target.value));
+            renderFaq();
+
+            // Video upload (Admin only)
+            function renderVideos() {
+                const vids = loadJson(VIDEO_KEY, { 1: null, 2: null });
+                document.querySelectorAll('.admin-only').forEach(el => { el.style.display = isAdminUnlocked ? 'flex' : 'none'; });
+                [1, 2].forEach(idx => {
+                    const frame = document.getElementById('videoFrame' + idx);
+                    const meta = document.getElementById('videoMeta' + idx);
+                    const v = vids[idx];
+                    if (v && v.src) {
+                        frame.innerHTML = `<video src="${esc(v.src)}" controls preload="metadata" style="width:100%;height:100%;object-fit:contain;background:#000"></video>`;
+                        if (meta) meta.textContent = v.name ? `${v.name} (${v.sizeMb || ''} MB)` : '';
+                    } else {
+                        frame.innerHTML = `<div class="video-placeholder"><i class="fa-solid fa-film"></i><strong>Chưa có video ${idx === 1 ? 'giới thiệu' : 'hướng dẫn'}</strong><span>${isAdminUnlocked ? 'Nhấn "Tải video lên" bên dưới để thêm file' : 'Đăng nhập Admin để tải video lên'}</span></div>`;
+                        if (meta) meta.textContent = '';
+                    }
+                });
+            }
+            document.querySelectorAll('input[type="file"][data-upload]').forEach(inp => {
+                inp.addEventListener('change', e => {
+                    if (!isAdminUnlocked) { e.target.value = ''; return toast('Cần mở khóa Admin để tải video lên.', 'error'); }
+                    const f = e.target.files[0]; if (!f) return;
+                    if (f.size > 4.5 * 1024 * 1024) { e.target.value = ''; return toast('File > 4.5MB dễ vượt dung lượng lưu trữ trình duyệt. Hãy chọn file nhẹ hơn.', 'error'); }
+                    const r = new FileReader();
+                    r.onload = () => {
+                        const vids = loadJson(VIDEO_KEY, { 1: null, 2: null });
+                        vids[inp.dataset.upload] = { name: f.name, sizeMb: (f.size / 1048576).toFixed(1), src: r.result };
+                        if (!saveJson(VIDEO_KEY, vids)) return toast('Không đủ dung lượng lưu trữ để lưu video.', 'error');
+                        renderVideos(); toast('Đã tải lên video ' + f.name, 'success');
+                    };
+                    r.readAsDataURL(f); e.target.value = '';
+                });
+            });
+            document.querySelectorAll('[data-clear-video]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (!isAdminUnlocked) return toast('Cần mở khóa Admin.', 'error');
+                    const vids = loadJson(VIDEO_KEY, { 1: null, 2: null });
+                    vids[btn.dataset.clearVideo] = null;
+                    saveJson(VIDEO_KEY, vids); renderVideos(); toast('Đã xóa video.', 'info');
+                });
+            });
+            renderVideos();
+
+            // Star rating & Feedback form
+            const starBtns = document.querySelectorAll('.star-btn');
+            const ratingVal = document.getElementById('ratingValue');
+            const ratingLbl = document.getElementById('ratingLabel');
+            function setStar(n) {
+                ratingVal.value = n; ratingLbl.textContent = RATING_LABELS[n] || `${n}/5`;
+                starBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.star) <= n));
+            }
+            starBtns.forEach(b => b.addEventListener('click', () => setStar(Number(b.dataset.star))));
+
+            document.getElementById('feedbackForm').addEventListener('submit', e => {
+                e.preventDefault();
+                const content = document.getElementById('fbContent').value.trim();
+                if (!content) return toast('Vui lòng nhập nội dung phản hồi hoặc mô tả lỗi.', 'error');
+                const features = [...document.querySelectorAll('#fbFeatures input:checked')].map(i => i.value);
+                const item = {
+                    id: 'FB-' + (100 + feedbacks.length + 1),
+                    createdAt: new Date().toISOString(),
+                    name: document.getElementById('fbName').value.trim(),
+                    roleClass: document.getElementById('fbClass').value.trim(),
+                    type: document.getElementById('fbType').value,
+                    rating: Number(ratingVal.value) || 5,
+                    features, content,
+                    contact: document.getElementById('fbContact').value.trim(),
+                    status: 'Chờ xử lý'
+                };
+                feedbacks.unshift(item);
+                saveJson(STORAGE_KEY, feedbacks);
+                const banner = document.getElementById('fbResultBanner');
+                banner.style.display = 'block';
+                banner.innerHTML = `<i class="fa-solid fa-circle-check"></i> Đã ghi nhận phản hồi <b>${esc(item.id)}</b> (${item.rating}★ — ${esc(item.type)}). Cảm ơn bạn đã đóng góp!`;
+                toast('Đã gửi phản hồi thành công!', 'success');
+                e.target.reset(); setStar(5);
+                if (isAdminUnlocked) renderAdmin();
+            });
+            document.getElementById('btnResetForm').addEventListener('click', () => { setStar(5); document.getElementById('fbResultBanner').style.display = 'none'; });
+
+            // Admin PIN lock
+            function setAdminState(unlocked) {
+                isAdminUnlocked = unlocked;
+                document.getElementById('adminLockBox').style.display = unlocked ? 'none' : 'block';
+                document.getElementById('adminDashboard').style.display = unlocked ? 'block' : 'none';
+                renderVideos();
+                if (unlocked) renderAdmin();
+            }
+            document.getElementById('btnUnlockAdmin').addEventListener('click', () => {
+                const pin = document.getElementById('adminPinInput').value.trim();
+                if (pin === getPin()) { document.getElementById('adminPinInput').value = ''; setAdminState(true); toast('Đã mở khóa quyền Admin.', 'success'); }
+                else toast('Mã PIN Admin không đúng.', 'error');
+            });
+            document.getElementById('adminPinInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('btnUnlockAdmin').click(); });
+            document.getElementById('btnLockAdmin').addEventListener('click', () => { setAdminState(false); toast('Đã khóa khu vực Admin.', 'info'); });
+
+            function renderAdmin() {
+                const total = feedbacks.length;
+                const avg = total ? (feedbacks.reduce((s, x) => s + (Number(x.rating) || 0), 0) / total).toFixed(1) : '0.0';
+                const satPct = total ? Math.round(feedbacks.filter(x => Number(x.rating) >= 4).length / total * 100) : 0;
+                const pendingBugs = feedbacks.filter(x => x.type === 'Báo lỗi kỹ thuật' && x.status !== 'Đã xử lý').length;
+                document.getElementById('kpiTotal').textContent = total;
+                document.getElementById('kpiAvg').textContent = avg + ' ★';
+                document.getElementById('kpiSatisfied').textContent = satPct + '%';
+                document.getElementById('kpiPendingBugs').textContent = pendingBugs;
+
+                document.getElementById('ratingBars').innerHTML = [5, 4, 3, 2, 1].map(st => {
+                    const cnt = feedbacks.filter(x => Number(x.rating) === st).length;
+                    const pct = total ? Math.round(cnt / total * 100) : 0;
+                    return `<div class="bar-row"><span>${st} sao</span><div class="bar-track"><div class="bar-fill gold" style="width:${pct}%"></div></div><span>${cnt} (${pct}%)</span></div>`;
+                }).join('');
+
+                const fCounts = {};
+                feedbacks.forEach(x => (x.features || []).forEach(f => { fCounts[f] = (fCounts[f] || 0) + 1; }));
+                const fEntries = Object.entries(fCounts).sort((a, b) => b[1] - a[1]);
+                const maxF = Math.max(1, ...fEntries.map(e => e[1]));
+                document.getElementById('featureBars').innerHTML = fEntries.length ? fEntries.map(([f, c]) =>
+                    `<div class="bar-row feature-row"><span>${esc(f)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round(c / maxF * 100)}%"></div></div><span>${c}</span></div>`
+                ).join('') : '<p style="font-size:13px;color:var(--s-muted)">Chưa có dữ liệu tính năng.</p>';
+
+                const kw = document.getElementById('adminSearch').value.trim().toLowerCase();
+                const fType = document.getElementById('filterType').value;
+                const fStar = document.getElementById('filterStar').value;
+                const fStatus = document.getElementById('filterStatus').value;
+                const rows = feedbacks.filter(x => {
+                    if (fType !== 'ALL' && x.type !== fType) return false;
+                    if (fStar !== 'ALL' && String(x.rating) !== fStar) return false;
+                    if (fStatus !== 'ALL' && x.status !== fStatus) return false;
+                    if (kw && !`${x.id} ${x.name} ${x.roleClass} ${x.content} ${(x.features || []).join(' ')}`.toLowerCase().includes(kw)) return false;
+                    return true;
+                });
+
+                document.getElementById('feedbackTableBody').innerHTML = rows.length ? rows.map(x => {
+                    const badgeCls = x.type === 'Báo lỗi kỹ thuật' ? 'badge-danger' : x.type === 'Đề xuất cải tiến' ? 'badge-warning' : 'badge-success';
+                    const stBadge = x.status === 'Đã xử lý' ? 'badge-success' : 'badge-warning';
+                    const nextSt = x.status === 'Đã xử lý' ? 'Chờ xử lý' : 'Đã xử lý';
+                    return `<tr>
+                        <td><span class="badge badge-neutral">${esc(x.id)}</span><br><small style="color:var(--s-muted)">${esc(fmtDate(x.createdAt))}</small></td>
+                        <td><b>${esc(x.name || 'Ẩn danh')}</b><br><small style="color:var(--s-muted)">${esc(x.roleClass || '—')}</small>${x.contact ? `<br><small style="color:var(--s-muted)">${esc(x.contact)}</small>` : ''}</td>
+                        <td><span class="badge ${badgeCls}">${esc(x.type)}</span></td>
+                        <td><b>${esc(x.rating)} ★</b></td>
+                        <td><small>${esc((x.features || []).join(', ') || '—')}</small></td>
+                        <td style="max-width:260px">${esc(x.content)}</td>
+                        <td><span class="badge ${stBadge}">${esc(x.status)}</span></td>
+                        <td><div style="display:flex;gap:5px;flex-wrap:wrap">
+                            <button type="button" class="btn btn-outline btn-sm" onclick="toggleFbStatus('${esc(x.id)}','${nextSt}')">${nextSt === 'Đã xử lý' ? 'Đã xử lý' : 'Mở lại'}</button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="deleteFb('${esc(x.id)}')"><i class="fa-solid fa-trash"></i></button>
+                        </div></td>
+                    </tr>`;
+                }).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--s-muted);padding:20px">Không có phản hồi khớp bộ lọc.</td></tr>';
+            }
+
+            window.toggleFbStatus = function (id, nextSt) {
+                const it = feedbacks.find(x => x.id === id); if (!it) return;
+                it.status = nextSt; saveJson(STORAGE_KEY, feedbacks); renderAdmin(); toast('Đã cập nhật trạng thái ' + id, 'success');
+            };
+            window.deleteFb = function (id) {
+                if (!confirm('Xóa phản hồi ' + id + '?')) return;
+                feedbacks = feedbacks.filter(x => x.id !== id);
+                saveJson(STORAGE_KEY, feedbacks); renderAdmin(); toast('Đã xóa ' + id, 'info');
+            };
+
+            ['adminSearch', 'filterType', 'filterStar', 'filterStatus'].forEach(id => {
+                document.getElementById(id).addEventListener('input', renderAdmin);
+                document.getElementById(id).addEventListener('change', renderAdmin);
+            });
+
+            document.getElementById('btnExportCsv').addEventListener('click', () => {
+                if (!feedbacks.length) return toast('Chưa có dữ liệu để xuất.', 'error');
+                const cell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+                const headers = ['Mã', 'Thời gian', 'Họ tên', 'Lớp/Vai trò', 'Loại', 'Sao', 'Tính năng', 'Nội dung', 'Liên hệ', 'Trạng thái'];
+                const lines = [headers.map(cell).join(',')];
+                feedbacks.forEach(x => lines.push([x.id, fmtDate(x.createdAt), x.name || 'Ẩn danh', x.roleClass, x.type, x.rating, (x.features || []).join('; '), x.content, x.contact, x.status].map(cell).join(',')));
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' }));
+                a.download = `danh-gia-utt-parking-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(a.href);
+                toast('Đã xuất file CSV.', 'success');
+            });
+
+            const htmlEl = document.documentElement;
+            const themeToggle = document.getElementById('themeToggle');
+            document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+            themeToggle.addEventListener('click', () => {
+                const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                htmlEl.setAttribute('data-theme', next); localStorage.setItem('utt-theme', next);
+                themeToggle.innerHTML = next === 'dark' ? '<i class="fa-regular fa-sun"></i>' : '<i class="fa-regular fa-moon"></i>';
+            });
+            document.getElementById('topSearch').addEventListener('keydown', e => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    document.querySelector('[data-tab="guide"]').click();
+                    document.getElementById('faqSearch').value = e.target.value;
+                    renderFaq(e.target.value);
+                }
+            });
+        })();
+    </script>
+    <script src="search.js"></script>
+</body>
+</html>

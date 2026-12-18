@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký vé tháng - Hệ thống Quản lý Bãi đỗ xe UTT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .page-top-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+        .page-top-bar h1{font-size:22px;font-weight:700;color:var(--text-primary)}
+        .page-top-bar p{font-size:13.5px;color:var(--text-secondary);margin-top:2px}
+        .btn-back-home{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;background:var(--bg-card);color:var(--utt-navy);border:1px solid var(--border-color);text-decoration:none;font-size:13.5px;font-weight:600}
+        [data-theme="dark"] .btn-back-home{color:var(--utt-orange)}
+        .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+        .kpi{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-sm)}
+        .kpi span{font-size:12.5px;color:var(--text-secondary)}
+        .kpi b{display:block;font-size:24px;margin-top:4px;color:var(--text-primary)}
+        .panel{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:20px;box-shadow:var(--shadow-sm);margin-bottom:18px}
+        .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+        .panel h3{font-size:16px;font-weight:700;color:var(--text-primary);display:flex;align-items:center;gap:8px}
+        .panel h3 i{color:var(--utt-orange)}
+        .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+        .fg{display:flex;flex-direction:column;gap:5px}
+        .fg label{font-size:12.5px;font-weight:600;color:var(--text-secondary)}
+        .ctrl{height:40px;padding:0 11px;border:1px solid var(--border-color);border-radius:9px;background:var(--bg-card);color:var(--text-primary);font-family:inherit;font-size:13.5px}
+        .ctrl:focus{outline:2px solid var(--utt-orange);outline-offset:1px}
+        .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+        .fee-preview{margin-left:auto;font-size:14px;font-weight:700;color:var(--utt-navy)}
+        [data-theme="dark"] .fee-preview{color:var(--utt-orange)}
+        .btn-ui{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border-radius:9px;border:1px solid var(--border-color);background:var(--bg-card);color:var(--text-primary);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+        .btn-ui.main{background:var(--utt-orange);border-color:var(--utt-orange);color:#1b2430}
+        .btn-ui.navy{background:var(--utt-navy);border-color:var(--utt-navy);color:#fff}
+        .btn-ui.ok{color:#166534;border-color:#86efac}
+        .btn-ui.danger{color:#b91c1c;border-color:#fca5a5}
+        .btn-ui.sm{min-height:32px;padding:0 10px;font-size:12px}
+        [data-theme="dark"] .btn-ui.ok{color:#4ade80;border-color:#166534}
+        [data-theme="dark"] .btn-ui.danger{color:#f87171;border-color:#7f1d1d}
+        .msg{display:none;padding:10px 14px;border-radius:9px;font-size:13.5px;font-weight:600;margin-top:12px}
+        .msg.ok{display:block;background:#dcfce7;color:#166534}
+        .msg.err{display:block;background:#fee2e2;color:#991b1b}
+        [data-theme="dark"] .msg.ok{background:rgba(34,197,94,.16);color:#4ade80}
+        [data-theme="dark"] .msg.err{background:rgba(239,68,68,.16);color:#f87171}
+        .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+        .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+        .tbl-wrap{overflow-x:auto;border:1px solid var(--border-color);border-radius:12px}
+        table{width:100%;min-width:860px;border-collapse:collapse;font-size:13.5px;text-align:left;color:var(--text-primary)}
+        th,td{padding:11px 12px;border-bottom:1px solid var(--border-color);vertical-align:middle}
+        th{background:rgba(148,163,184,.12);font-size:12.5px;color:var(--text-secondary)}
+        tbody tr:last-child td{border-bottom:0}
+        .badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600}
+        .badge.active{background:#dcfce7;color:#166534}
+        .badge.pending{background:#fef3c7;color:#92400e}
+        .badge.rejected{background:#fee2e2;color:#991b1b}
+        .badge.expired{background:#e2e8f0;color:#475569}
+        [data-theme="dark"] .badge.active{background:rgba(34,197,94,.18);color:#4ade80}
+        [data-theme="dark"] .badge.pending{background:rgba(245,158,11,.2);color:#fbbf24}
+        [data-theme="dark"] .badge.rejected{background:rgba(239,68,68,.18);color:#f87171}
+        [data-theme="dark"] .badge.expired{background:rgba(148,163,184,.2);color:#cbd5e1}
+        .row-acts{display:flex;flex-wrap:wrap;gap:5px}
+        .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:1300}
+        .modal-bg.show{display:flex}
+        .modal{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;width:100%;max-width:440px;padding:22px;box-shadow:var(--shadow-md);color:var(--text-primary)}
+        .receipt-box{border:1px dashed var(--border-color);border-radius:10px;padding:14px;margin:12px 0;font-size:13.5px;display:grid;grid-template-columns:120px 1fr;gap:8px}
+        .receipt-box span{color:var(--text-secondary)}
+    </style>
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <img src="https://utt.edu.vn/uploads/file-manager/images/Logo%20UTT_logo-40x60-xanh.png" alt="Logo UTT" class="brand-logo" onerror="this.style.display='none'">
+            <div class="brand-text">
+                <span class="brand-title">UTT PARKING</span>
+                <span class="brand-subtitle">Công nghệ GTVT</span>
+            </div>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="menu-label">Menu chính</div>
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Trang chủ</span></a>
+            <a href="checkin-checkout.html" class="nav-item"><i class="fa-solid fa-car-side"></i><span>Quản lý xe vào / ra</span></a>
+            <a href="map.html" class="nav-item"><i class="fa-solid fa-map-location-dot"></i><span>Sơ đồ bãi đỗ</span></a>
+            <a href="tickets.html" class="nav-item active"><i class="fa-solid fa-ticket"></i><span>Đăng ký vé tháng</span></a>
+            <a href="vehicles.html" class="nav-item"><i class="fa-solid fa-motorcycle"></i><span>Phương tiện sinh viên</span></a>
+            <a href="reports.html" class="nav-item"><i class="fa-solid fa-chart-line"></i><span>Thống kê & Doanh thu</span></a>
+            <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i><span>Cài đặt</span></a>
+            <div class="menu-label" style="margin-top:14px">Người dùng & Hỗ trợ</div>
+            <a href="nguoidung.html" class="nav-item"><i class="fa-solid fa-circle-question"></i><span>Hướng dẫn & Đánh giá</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-avatar-sm">ĐT</div>
+            <div class="user-info">
+                <div class="name">Khương Đức Thắng</div>
+                <div class="role">76DCHT22 · UTT</div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="btn-menu-mobile" id="menuToggle" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Tìm kiếm vé tháng...">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" id="themeToggle" title="Chuyển đổi giao diện Sáng / Tối"><i class="fa-regular fa-moon"></i></button>
+                <div class="profile-chip">
+                    <div class="profile-avatar">ĐT</div>
+                    <span class="profile-name">Khương Đức Thắng</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-area">
+            <div class="page-top-bar">
+                <div>
+                    <h1>Đăng ký vé tháng</h1>
+                    <p>Đăng ký mới, duyệt hồ sơ, gia hạn vé tháng và tự động đồng bộ hạn thẻ RFID sang cổng kiểm soát.</p>
+                </div>
+                <a href="index.html" class="btn-back-home"><i class="fa-solid fa-arrow-left"></i>Quay lại Trang chủ</a>
+            </div>
+
+            <section class="kpi-grid" id="tkKpis"></section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <h3><i class="fa-solid fa-plus-circle"></i>Đăng ký vé tháng mới</h3>
+                </div>
+                <form id="tkForm">
+                    <div class="fgrid">
+                        <div class="fg">
+                            <label for="tkName">Họ tên chủ xe *</label>
+                            <input id="tkName" class="ctrl" placeholder="VD: Nguyễn Văn A" required>
+                        </div>
+                        <div class="fg">
+                            <label for="tkMssv">Mã SV / Mã cán bộ *</label>
+                            <input id="tkMssv" class="ctrl" placeholder="VD: 76DCHT22349" required>
+                        </div>
+                        <div class="fg">
+                            <label for="tkPlate">Biển số xe *</label>
+                            <input id="tkPlate" class="ctrl" placeholder="VD: 29A-123.45" required>
+                        </div>
+                        <div class="fg">
+                            <label for="tkType">Loại xe</label>
+                            <select id="tkType" class="ctrl">
+                                <option value="Xe máy">Xe máy</option>
+                                <option value="Xe đạp điện">Xe đạp điện</option>
+                                <option value="Ô tô">Ô tô</option>
+                            </select>
+                        </div>
+                        <div class="fg">
+                            <label for="tkMonths">Thời hạn đăng ký</label>
+                            <select id="tkMonths" class="ctrl">
+                                <option value="1">1 tháng</option>
+                                <option value="3" selected>3 tháng</option>
+                                <option value="6">6 tháng</option>
+                                <option value="12">12 tháng</option>
+                            </select>
+                        </div>
+                        <div class="fg">
+                            <label for="tkUid">Mã thẻ RFID (để trống nếu cấp tự động)</label>
+                            <input id="tkUid" class="ctrl" placeholder="VD: 04:A3:7F:2B:91">
+                        </div>
+                    </div>
+                    <div class="acts">
+                        <button type="submit" class="btn-ui main"><i class="fa-solid fa-paper-plane"></i>Gửi đăng ký vé tháng</button>
+                        <button type="reset" class="btn-ui">Làm mới</button>
+                        <span class="fee-preview" id="feePreview">Tổng phí dự kiến: 210.000đ</span>
+                    </div>
+                    <div class="msg" id="tkMsg"></div>
+                </form>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <h3><i class="fa-solid fa-list-check"></i>Danh sách vé tháng</h3>
+                    <button type="button" class="btn-ui navy sm" id="btnExportCsv"><i class="fa-solid fa-file-csv"></i>Xuất CSV</button>
+                </div>
+                <div class="toolbar">
+                    <div class="filters">
+                        <input id="tkSearch" class="ctrl" placeholder="Tìm tên, MSSV, biển số, UID...">
+                        <select id="tkStatusFilter" class="ctrl">
+                            <option value="ALL">Tất cả trạng thái</option>
+                            <option value="active">Đang hoạt động</option>
+                            <option value="pending">Chờ duyệt</option>
+                            <option value="rejected">Đã từ chối</option>
+                        </select>
+                        <select id="tkTypeFilter" class="ctrl">
+                            <option value="ALL">Tất cả loại xe</option>
+                            <option value="Xe máy">Xe máy</option>
+                            <option value="Xe đạp điện">Xe đạp điện</option>
+                            <option value="Ô tô">Ô tô</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="tbl-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mã vé</th>
+                                <th>Chủ xe / MSSV</th>
+                                <th>Biển số & Loại xe</th>
+                                <th>Thẻ RFID</th>
+                                <th>Hạn dùng</th>
+                                <th>Phí đã thu</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tkBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer class="page-footer">
+            © 2026 Trường Đại học Công nghệ Giao thông Vận tải (UTT) — Hệ thống Quản lý Bãi đỗ xe Thông minh.
+        </footer>
+    </div>
+
+    <div class="modal-bg" id="rcModal">
+        <div class="modal">
+            <h3 style="font-size:17px"><i class="fa-solid fa-receipt" style="color:var(--utt-orange)"></i> Biên lai vé tháng UTT Parking</h3>
+            <div class="receipt-box" id="rcBody"></div>
+            <div style="display:flex;gap:8px;justify-content:flex-end">
+                <button type="button" class="btn-ui navy" onclick="window.print()"><i class="fa-solid fa-print"></i>In biên lai</button>
+                <button type="button" class="btn-ui" onclick="document.getElementById('rcModal').classList.remove('show')">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_MONTHLY = { 'Xe máy': 70000, 'Ô tô': 800000, 'Xe đạp điện': 50000 };
+        const SEED_TICKETS = [
+            { id: 'VT-101', name: 'Nguyễn Văn A', mssv: '76DCHT22001', plate: '29A-123.45', type: 'Xe máy', uid: '04:A3:7F:2B:91', months: 3, fee: 210000, exp: '31/12/2026', status: 'active' },
+            { id: 'VT-102', name: 'Trần Thị B', mssv: '76DCHT22018', plate: '30F-567.89', type: 'Xe đạp điện', uid: '04:11:C8:5D:02', months: 6, fee: 300000, exp: '30/06/2027', status: 'active' },
+            { id: 'VT-103', name: 'Lê Hoàng Nam', mssv: '76DCHT22095', plate: '29H-456.78', type: 'Xe máy', uid: '04:7E:30:AA:15', months: 1, fee: 70000, exp: '—', status: 'pending' }
+        ];
+
+        const load = (k, fb) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } };
+        const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        const money = n => Number(n || 0).toLocaleString('vi-VN') + 'đ';
+
+        const settings = load('utt_settings_v1', {});
+        const monthlyFees = { ...DEFAULT_MONTHLY, ...(settings.monthlyFees || {}) };
+        let tickets = load('utt_tickets_v1', null);
+        if (!Array.isArray(tickets)) { tickets = SEED_TICKETS; save('utt_tickets_v1', tickets); }
+
+        const showMsg = (ok, text) => {
+            const el = document.getElementById('tkMsg');
+            el.className = 'msg ' + (ok ? 'ok' : 'err');
+            el.textContent = text;
+        };
+
+        const genUid = () => {
+            const h = () => Math.floor(Math.random() * 256).toString(16).toUpperCase().padStart(2, '0');
+            return ['04', h(), h(), h(), h()].join(':');
+        };
+
+        function addMonthsToDate(currentExpStr, addMonths) {
+            let base = new Date();
+            if (currentExpStr && currentExpStr.includes('/')) {
+                const [d, m, y] = currentExpStr.split('/').map(Number);
+                const parsed = new Date(y, m - 1, d);
+                if (!isNaN(parsed.getTime()) && parsed > base) base = parsed;
+            }
+            base.setMonth(base.getMonth() + Number(addMonths));
+            return base.toLocaleDateString('vi-VN');
+        }
+
+        function syncCardRfid(t) {
+            const cards = load('utt_cards_v1', []);
+            const idx = cards.findIndex(c => c.uid === t.uid);
+            const record = { uid: t.uid, owner: t.name, plate: t.plate, type: 'Thẻ tháng', exp: t.exp, locked: false };
+            if (idx >= 0) cards[idx] = { ...cards[idx], ...record };
+            else cards.push(record);
+            save('utt_cards_v1', cards);
+        }
+
+        function logRevenue(t, ev, fee) {
+            const logs = load('utt_logs_v1', []);
+            logs.unshift({
+                t: new Date().toISOString(),
+                uid: t.uid,
+                plate: t.plate,
+                type: t.type,
+                ev,
+                fee,
+                detail: `${t.id} · ${t.name} (${t.months} tháng)`
+            });
+            save('utt_logs_v1', logs);
+        }
+
+        function updateFeePreview() {
+            const tp = document.getElementById('tkType').value;
+            const m = Number(document.getElementById('tkMonths').value);
+            const total = (monthlyFees[tp] || 70000) * m;
+            document.getElementById('feePreview').textContent = 'Tổng phí dự kiến: ' + money(total);
+        }
+
+        function render() {
+            const active = tickets.filter(t => t.status === 'active').length;
+            const pending = tickets.filter(t => t.status === 'pending').length;
+            const totalRev = tickets.filter(t => t.status === 'active').reduce((s, t) => s + Number(t.fee || 0), 0);
+
+            document.getElementById('tkKpis').innerHTML = `
+                <div class="kpi"><span>Tổng hồ sơ vé tháng</span><b>${tickets.length}</b></div>
+                <div class="kpi"><span>Đang hoạt động</span><b>${active}</b></div>
+                <div class="kpi"><span>Chờ duyệt</span><b>${pending}</b></div>
+                <div class="kpi"><span>Doanh thu vé tháng</span><b>${money(totalRev)}</b></div>`;
+
+            const q = document.getElementById('tkSearch').value.trim().toLowerCase();
+            const sf = document.getElementById('tkStatusFilter').value;
+            const tf = document.getElementById('tkTypeFilter').value;
+
+            const rows = tickets.filter(t => {
+                if (sf !== 'ALL' && t.status !== sf) return false;
+                if (tf !== 'ALL' && t.type !== tf) return false;
+                if (q && !`${t.id} ${t.name} ${t.mssv} ${t.plate} ${t.uid}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            const stLabel = { active: 'Hoạt động', pending: 'Chờ duyệt', rejected: 'Từ chối' };
+            document.getElementById('tkBody').innerHTML = rows.length ? rows.map(t => `
+                <tr>
+                    <td><b>${esc(t.id)}</b></td>
+                    <td><b>${esc(t.name)}</b><br><small style="color:var(--text-secondary)">${esc(t.mssv)}</small></td>
+                    <td><b>${esc(t.plate)}</b><br><small style="color:var(--text-secondary)">${esc(t.type)}</small></td>
+                    <td><code>${esc(t.uid)}</code></td>
+                    <td>${esc(t.exp)}</td>
+                    <td><b>${money(t.fee)}</b><br><small style="color:var(--text-secondary)">${t.months} tháng</small></td>
+                    <td><span class="badge ${t.status}">${stLabel[t.status] || t.status}</span></td>
+                    <td>
+                        <div class="row-acts">
+                            ${t.status === 'pending' ? `
+                                <button type="button" class="btn-ui sm ok" onclick="approveTicket('${esc(t.id)}')"><i class="fa-solid fa-check"></i>Duyệt</button>
+                                <button type="button" class="btn-ui sm danger" onclick="rejectTicket('${esc(t.id)}')"><i class="fa-solid fa-xmark"></i>Từ chối</button>
+                            ` : ''}
+                            ${t.status === 'active' ? `
+                                <button type="button" class="btn-ui sm navy" onclick="renewTicket('${esc(t.id)}')"><i class="fa-solid fa-calendar-plus"></i>Gia hạn</button>
+                                <button type="button" class="btn-ui sm" onclick="viewReceipt('${esc(t.id)}')"><i class="fa-solid fa-receipt"></i>Biên lai</button>
+                            ` : ''}
+                            <button type="button" class="btn-ui sm danger" onclick="deleteTicket('${esc(t.id)}')"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>`).join('')
+                : '<tr><td colspan="8" style="text-align:center;color:var(--text-secondary);padding:20px">Không có vé tháng khớp bộ lọc.</td></tr>';
+        }
+
+        document.getElementById('tkForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const type = document.getElementById('tkType').value;
+            const months = Number(document.getElementById('tkMonths').value);
+            const fee = (monthlyFees[type] || 70000) * months;
+            const uid = document.getElementById('tkUid').value.trim().toUpperCase() || genUid();
+            const newTk = {
+                id: 'VT-' + (100 + tickets.length + 1),
+                name: document.getElementById('tkName').value.trim(),
+                mssv: document.getElementById('tkMssv').value.trim().toUpperCase(),
+                plate: document.getElementById('tkPlate').value.trim().toUpperCase(),
+                type, uid, months, fee,
+                exp: '—',
+                status: 'pending'
+            };
+            tickets.unshift(newTk);
+            save('utt_tickets_v1', tickets);
+            showMsg(true, `Đã tạo yêu cầu vé tháng ${newTk.id} cho ${newTk.name}. Nhấn "Duyệt" ở bảng dưới để kích hoạt & đồng bộ RFID.`);
+            e.target.reset();
+            updateFeePreview();
+            render();
+        });
+
+        window.approveTicket = function (id) {
+            const t = tickets.find(x => x.id === id);
+            if (!t) return;
+            t.status = 'active';
+            t.exp = addMonthsToDate('', t.months);
+            save('utt_tickets_v1', tickets);
+            syncCardRfid(t);
+            logRevenue(t, 'Đăng ký vé tháng', t.fee);
+            showMsg(true, `Đã duyệt ${t.id} và đồng bộ thẻ ${t.uid} đến ${t.exp}.`);
+            render();
+        };
+
+        window.rejectTicket = function (id) {
+            const t = tickets.find(x => x.id === id);
+            if (!t) return;
+            t.status = 'rejected';
+            save('utt_tickets_v1', tickets);
+            render();
+        };
+
+        window.renewTicket = function (id) {
+            const t = tickets.find(x => x.id === id);
+            if (!t) return;
+            const add = prompt('Nhập số tháng muốn gia hạn thêm (1, 3, 6 hoặc 12):', '3');
+            const m = Number(add);
+            if (!m || m <= 0) return;
+            const extraFee = (monthlyFees[t.type] || 70000) * m;
+            t.exp = addMonthsToDate(t.exp, m);
+            t.months += m;
+            t.fee += extraFee;
+            save('utt_tickets_v1', tickets);
+            syncCardRfid(t);
+            logRevenue({ ...t, months: m }, 'Gia hạn vé tháng', extraFee);
+            showMsg(true, `Đã gia hạn ${t.id} thêm ${m} tháng (đến ${t.exp}), thu thêm ${money(extraFee)}.`);
+            render();
+        };
+
+        window.deleteTicket = function (id) {
+            if (!confirm('Xóa hồ sơ vé tháng ' + id + '?')) return;
+            tickets = tickets.filter(x => x.id !== id);
+            save('utt_tickets_v1', tickets);
+            render();
+        };
+
+        window.viewReceipt = function (id) {
+            const t = tickets.find(x => x.id === id);
+            if (!t) return;
+            document.getElementById('rcBody').innerHTML = `
+                <span>Mã vé</span><b>${esc(t.id)}</b>
+                <span>Họ tên</span><b>${esc(t.name)}</b>
+                <span>MSSV / Mã CB</span><b>${esc(t.mssv)}</b>
+                <span>Biển số xe</span><b>${esc(t.plate)}</b>
+                <span>Loại xe</span><b>${esc(t.type)}</b>
+                <span>Mã thẻ RFID</span><b>${esc(t.uid)}</b>
+                <span>Hạn sử dụng</span><b>${esc(t.exp)}</b>
+                <span>Tổng phí đã thu</span><b>${money(t.fee)}</b>`;
+            document.getElementById('rcModal').classList.add('show');
+        };
+
+        document.getElementById('btnExportCsv').addEventListener('click', () => {
+            if (!tickets.length) return;
+            const cell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+            const lines = [['Mã vé', 'Họ tên', 'MSSV', 'Biển số', 'Loại xe', 'UID', 'Hạn dùng', 'Số tháng', 'Phí', 'Trạng thái'].map(cell).join(',')];
+            tickets.forEach(t => lines.push([t.id, t.name, t.mssv, t.plate, t.type, t.uid, t.exp, t.months, t.fee, t.status].map(cell).join(',')));
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' }));
+            a.download = `ve-thang-utt-${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+        });
+
+        ['tkType', 'tkMonths'].forEach(id => document.getElementById(id).addEventListener('change', updateFeePreview));
+        ['tkSearch', 'tkStatusFilter', 'tkTypeFilter'].forEach(id => {
+            document.getElementById(id).addEventListener('input', render);
+            document.getElementById(id).addEventListener('change', render);
+        });
+
+        const urlQ = new URLSearchParams(location.search).get('q');
+        if (urlQ) document.getElementById('tkSearch').value = urlQ;
+
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+        themeToggle.addEventListener('click', () => {
+            const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            htmlEl.setAttribute('data-theme', next);
+            localStorage.setItem('utt-theme', next);
+            themeToggle.innerHTML = next === 'dark' ? '<i class="fa-regular fa-sun"></i>' : '<i class="fa-regular fa-moon"></i>';
+        });
+
+        updateFeePreview();
+        render();
+    </script>
+    <script src="search.js"></script>
+</body>
+</html>
